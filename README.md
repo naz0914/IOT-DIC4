@@ -16,6 +16,7 @@
 * **指導規範**：**2020 A-Z SOP 學術論文寫作標準** ＋ **OpenSpec Spec-Driven Development (SDD)**
 * **GitHub 專案庫**：`https://github.com/naz0914/IOT-DIC4.git`
 * **重構文件導覽**：[`DESIGN.md`](./DESIGN.md) ｜ [`ICEIB paper/main.tex`](./ICEIB%20paper/main.tex) ｜ [`openspec/changes/iceib-paper-a2z/`](./openspec/changes/iceib-paper-a2z/proposal.md) ｜ [`openspec/changes/refactor-hybrid-tpa-agent/`](./openspec/changes/refactor-hybrid-tpa-agent/proposal.md) ｜ [`docs/abstract.md`](./docs/abstract.md) ｜ [`docs/introduction.md`](./docs/introduction.md) ｜ [`docs/related-work.md`](./docs/related-work.md) ｜ [`docs/deep-research.md`](./docs/deep-research.md) ｜ [`docs/references.md`](./docs/references.md)
+* **🔥 DIC6 專題成果總覽（Part 1–Part 4 全套交付）**：[**DIC6 專屬 README (`docs/README.md`)**](./docs/README.md) ｜ [**互動展示網站 (GitHub Pages)**](https://naz0914.github.io/IOT-DIC4/) ｜ [Part 1 PDF](./docs/DIC6_Part1_Hybrid_TPA_Agent_Path_and_Proposal.pdf) ｜ [Part 2 PDF](./docs/DIC6_Part2_Hybrid_TPA_Agent.pdf) ｜ [Part 3 PDF](./docs/DIC6_Part3_Hybrid_TPA_Agent_Uncertainty_Reliability.pdf) ｜ [Part 4 PDF](./docs/DIC6_Part4_Hybrid_TPA_Agent_MOOC_and_Prototype.pdf) ｜ [全景資訊圖表](./docs/DIC6_Infographic.png)
 
 ---
 

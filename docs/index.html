@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hybrid TPA-Agent｜DIC6 專題成果展示網站</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --surface: #0f172a;
+      --card: #131f38;
+      --card-hover: #182747;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --violet: #a78bfa;
+      --rose: #fb7185;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at 12% 0%, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Sticky Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 13, 26, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #fff 0%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-btn {
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--cyan) !important;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px !important;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(22, 35, 64, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 22px;
+      padding: 36px 38px;
+      margin-bottom: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .p-cyan { background: rgba(34, 211, 238, 0.16); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35); }
+    .p-emerald { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .p-amber { background: rgba(251, 191, 36, 0.16); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+
+    h1 {
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff 0%, #67e8f9 65%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: #cbd5e1;
+      max-width: 900px;
+      margin-bottom: 18px;
+    }
+
+    .team-meta {
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .kpi-card .num { font-size: 24px; font-weight: 900; color: var(--cyan); }
+    .kpi-card.em .num { color: var(--emerald); }
+    .kpi-card.vi .num { color: var(--violet); }
+    .kpi-card.am .num { color: var(--amber); }
+    .kpi-card.ro .num { color: var(--rose); }
+    .kpi-card .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Section Titles */
+    .sec-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 40px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .sec-title::before {
+      content: "";
+      width: 5px;
+      height: 24px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--cyan), var(--blue));
+    }
+
+    /* 4 Parts Cards */
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 18px;
+    }
+
+    .part-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+
+    .part-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.55);
+      background: var(--card-hover);
+    }
+
+    .part-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: 0.7px;
+      margin-bottom: 6px;
+    }
+
+    .part-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .part-card p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover { opacity: 0.88; }
+    .btn-pdf { background: #2563eb; color: #fff; }
+    .btn-docx { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .btn-md { background: rgba(148, 163, 184, 0.14); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+    }
+
+    .fig-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+
+    .fig-card.featured { grid-column: 1 / -1; }
+    .fig-card:hover { transform: translateY(-2px); border-color: rgba(34, 211, 238, 0.55); }
+
+    .fig-card img {
+      width: 100%;
+      display: block;
+      background: #fff;
+    }
+
+    .fig-cap {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fig-cap strong { color: #fff; }
+    .zoom-hint { font-size: 11.5px; color: var(--cyan); white-space: nowrap; }
+
+    /* Interactive Risk Gate Simulator */
+    .sim-box {
+      background: var(--card);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 18px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .sim-box { grid-template-columns: 1fr; }
+    }
+
+    .slider-row { margin-bottom: 14px; }
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #e2e8f0;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .sim-out {
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .st-ok { background: rgba(52, 211, 153, 0.2); color: var(--emerald); border: 1px solid var(--emerald); }
+    .st-wait { background: rgba(251, 113, 133, 0.2); color: var(--rose); border: 1px solid var(--rose); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 56px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">Hybrid TPA-Agent · DIC6 展示網站</div>
+      <div class="nav-links">
+        <a href="#parts">四大報告 (Part 1–4)</a>
+        <a href="#gallery">資訊圖表全輯</a>
+        <a href="#simulator">風控閘道互動展示</a>
+        <a class="nav-btn" href="https://github.com/naz0914/IOT-DIC4" target="_blank">GitHub 專案庫 ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill-row">
+        <span class="pill p-cyan">DIC6 完整專題交付（Part 1 – Part 4）</span>
+        <span class="pill p-emerald">Top 10 AI Paths: S1(P1) × S2(P2) × S6/S8/S10</span>
+        <span class="pill p-amber">BTC/USDT · ETH/USDT · 5m / 15m</span>
+      </div>
+      <h1>Hybrid TPA-Agent：深度學習脈絡、可靠性理論與 MOOC 實作總覽</h1>
+      <p class="hero-sub">結合確定性供需區（S&amp;D Zone）、校準機器學習（XGBoost）與受約束大型語言模型（Sparse MoE + JSON Schema）之可靠短線交易輔助系統 — 完整收錄十大 AI 成功路線定位、13 篇核實文獻總表、IEEE 規格不確定性與校準推導，以及 MIT / Berkeley / Stanford 公開課視覺學習地圖與 Python 原型。</p>
+      <div class="team-meta">
+        <div><strong>專題組員：</strong>7115056027 陳柏安 · 7114056115 侯佳旻 · 7114068023 陳威碩 · 7114068027 陳沐德 · 7115068026 古富綿</div>
+        <div><strong>對齊規範：</strong>2020 A-Z SOP ＋ OpenSpec SDD</div>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi-card"><div class="num">&lt; 1.5 s</div><div class="lbl">端到端決策延遲預算</div></div>
+      <div class="kpi-card em"><div class="num">&gt; 95%</div><div class="lbl">重複執行一致率目標 (CR)</div></div>
+      <div class="kpi-card vi"><div class="num">0%</div><div class="lbl">程式化風控數值幻覺</div></div>
+      <div class="kpi-card am"><div class="num">&le; 12%</div><div class="lbl">含 0.04% 費率最大回撤 MDD</div></div>
+      <div class="kpi-card ro"><div class="num">0 筆</div><div class="lbl">Point-in-Time 未來資料洩漏</div></div>
+    </section>
+
+    <!-- 4 Parts -->
+    <h2 class="sec-title" id="parts">DIC6 四大 PART 完整報告下載與線上閱覽</h2>
+    <section class="parts-grid">
+      <article class="part-card">
+        <div>
+          <div class="part-num">PART 1 · 脈絡搞清楚 ＋ 研究定位</div>
+          <h3>十大 AI 成功路線、研究定位與論文章節增修</h3>
+          <p>完整梳理 1986–2027 十大成功路線（S1–S10，34 種技術與年份）、Top-Down 基礎知識回溯、小眾避坑檢核、2026 前沿三大箭頭，以及 Intro / Related Work / Proposed Scheme 增修稿與 HITL 前端選型。</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-pdf" href="./DIC6_Part1_Hybrid_TPA_Agent_Path_and_Proposal.pdf" target="_blank">📄 閱覽 PDF</a>
+          <a class="btn btn-docx" href="./DIC6_Part1_Hybrid_TPA_Agent_Path_and_Proposal.docx">📝 Word</a>
+          <a class="btn btn-md" href="https://github.com/naz0914/IOT-DIC4/blob/main/docs/DIC6_Report.md" target="_blank">MD</a>
+        </div>
+      </article>
+
+      <article class="part-card">
+        <div>
+          <div class="part-num">PART 2 · 文獻總表 ＋ 深度討論</div>
+          <h3>13 篇 Article Summary Table 與 5,000 字深度學術討論</h3>
+          <p>系統彙整 SEBI (87.7%)、Reuters 190 億清算、ACM 2026 重現性、FinForesight PIT、Deep Ensembles/ECE 等 13 篇研究核心文獻，並深入論證不交易機會成本與四階段消融驗證設計。</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-pdf" href="./DIC6_Part2_Hybrid_TPA_Agent.pdf" target="_blank">📄 閱覽 PDF</a>
+          <a class="btn btn-docx" href="./DIC6_Part2_Hybrid_TPA_Agent.docx">📝 Word</a>
+          <a class="btn btn-md" href="https://github.com/naz0914/IOT-DIC4/blob/main/docs/DIC6_Part2_Report.md" target="_blank">MD</a>
+        </div>
+      </article>
+
+      <article class="part-card">
+        <div>
+          <div class="part-num">PART 3 · IEEE 規格專章</div>
+          <h3>Predictive Uncertainty, Calibration &amp; Decision Reliability</h3>
+          <p>完整數學推導（Eqs. 1–9）：隨機／認知不確定性拆解、Brier Score ＋ ECE 校準稽核、含 0.04% Taker 手續費之淨期望值 E_net、Algorithm 1 三級降級虛擬碼與 LAR/NAV 反事實公式。</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-pdf" href="./DIC6_Part3_Hybrid_TPA_Agent_Uncertainty_Reliability.pdf" target="_blank">📄 閱覽 PDF</a>
+          <a class="btn btn-docx" href="./DIC6_Part3_Hybrid_TPA_Agent_Uncertainty_Reliability.docx">📝 Word</a>
+          <a class="btn btn-md" href="https://github.com/naz0914/IOT-DIC4/blob/main/docs/DIC6_Part3_Uncertainty_and_Reliability.md" target="_blank">MD</a>
+        </div>
+      </article>
+
+      <article class="part-card">
+        <div>
+          <div class="part-num">PART 4 · MIT 網課互動 ＋ 實作</div>
+          <h3>MIT / Berkeley / Stanford MOOCs 學習地圖、講稿與原型</h3>
+          <p>涵蓋老師 Flow Matching SOP 雙軌對照、MIT 6.S191 (2026) 六章節彩色學習地圖、UC Berkeley Compound AI 三護欄與 3 分鐘講稿，以及實機驗證之 Pydantic 約束解碼 Python 原型。</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-pdf" href="./DIC6_Part4_Hybrid_TPA_Agent_MOOC_and_Prototype.pdf" target="_blank">📄 閱覽 PDF</a>
+          <a class="btn btn-docx" href="./DIC6_Part4_Hybrid_TPA_Agent_MOOC_and_Prototype.docx">📝 Word</a>
+          <a class="btn btn-md" href="https://github.com/naz0914/IOT-DIC4/blob/main/docs/dic6_part4_layer3_demo.py" target="_blank">🐍 Python</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Visual Gallery -->
+    <h2 class="sec-title" id="gallery">DIC6 高解析視覺圖表全輯（點擊任一張可全螢幕放大）</h2>
+    <section class="gallery-grid">
+      <div class="fig-card featured" onclick="openLightbox('./DIC6_Infographic.png')">
+        <img src="./DIC6_Infographic.png" alt="DIC6 全景資訊圖表" />
+        <div class="fig-cap">
+          <div><strong>全景資訊圖表（老師規定主圖）</strong> — 十大 AI 路徑定位（S1×S2×S6/S8/S10）、2026 前沿三大箭頭、四層八模組與 HITL 前端選型</div>
+          <span class="zoom-hint">🔍 點擊放大</span>
+        </div>
+      </div>
+
+      <div class="fig-card" onclick="openLightbox('./DIC6_Part4_Learning_Map.png')">
+        <img src="./DIC6_Part4_Learning_Map.png" alt="MIT 6.S191 學習地圖" />
+        <div class="fig-cap">
+          <div><strong>Part 4 圖 2｜MIT 6.S191 (2026) 六章節學習地圖</strong></div>
+          <span class="zoom-hint">🔍 放大</span>
+        </div>
+      </div>
+
+      <div class="fig-card" onclick="openLightbox('./DIC6_Part4_Fig1_SOP_Map.png')">
+        <img src="./DIC6_Part4_Fig1_SOP_Map.png" alt="SOP 雙軌對照" />
+        <div class="fig-cap">
+          <div><strong>Part 4 圖 1｜Flow Matching (P5) → 本專題雙軌 SOP</strong></div>
+          <span class="zoom-hint">🔍 放大</span>
+        </div>
+      </div>
+
+      <div class="fig-card" onclick="openLightbox('./DIC6_Part4_Fig3_Seq_Evolution.png')">
+        <img src="./DIC6_Part4_Fig3_Seq_Evolution.png" alt="序列建模演進" />
+        <div class="fig-cap">
+          <div><strong>Part 4 圖 3｜RNN → Transformer O(N²) → Mamba-2 O(N)</strong></div>
+          <span class="zoom-hint">🔍 放大</span>
+        </div>
+      </div>
+
+      <div class="fig-card" onclick="openLightbox('./DIC6_Part4_Fig4_Compound_Guardrails.png')">
+        <img src="./DIC6_Part4_Fig4_Compound_Guardrails.png" alt="Compound AI 三護欄" />
+        <div class="fig-cap">
+          <div><strong>Part 4 圖 4｜Berkeley Compound AI 三道可靠性護欄</strong></div>
+          <span class="zoom-hint">🔍 放大</span>
+        </div>
+      </div>
+
+      <div class="fig-card featured" onclick="openLightbox('./DIC6_Part4_Fig5_Roadmap_Ablation.png')">
+        <img src="./DIC6_Part4_Fig5_Roadmap_Ablation.png" alt="MOOC 三階段落地與消融" />
+        <div class="fig-cap">
+          <div><strong>Part 4 圖 5｜MOOC 三階段落地執行順序 ＋ Agentic 消融指標對照</strong></div>
+          <span class="zoom-hint">🔍 點擊放大</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Simulator -->
+    <h2 class="sec-title" id="simulator">Layer 4 程式化風控與淨期望值閘道 — 互動即時試算（BTC/USDT 15m 範例）</h2>
+    <section class="sim-box">
+      <div>
+        <div class="slider-row">
+          <label><span>校準後 XGBoost 條件勝率 W</span><span id="vW">0.62</span></label>
+          <input type="range" id="sW" min="0.35" max="0.80" step="0.01" value="0.62" oninput="recalc()" />
+        </div>
+        <div class="slider-row">
+          <label><span>勝率門檻 W_th（待測超參數）</span><span id="vWth">0.55</span></label>
+          <input type="range" id="sWth" min="0.45" max="0.70" step="0.01" value="0.55" oninput="recalc()" />
+        </div>
+        <div class="slider-row">
+          <label><span>ATR 緩衝係數 k_ATR（ATR_14 = $100）</span><span id="vK">0.50</span></label>
+          <input type="range" id="sK" min="0.10" max="2.50" step="0.10" value="0.50" oninput="recalc()" />
+        </div>
+        <div class="slider-row" style="margin-bottom:0;">
+          <label><span>單邊 Taker 手續費 ＋ 滑點（預設 0.04% + 0.02%）</span><span id="vFee">0.06%</span></label>
+          <input type="range" id="sFee" min="0.02" max="0.25" step="0.01" value="0.06" oninput="recalc()" />
+        </div>
+      </div>
+      <div class="sim-out">
+        <div id="simStatus" class="status-pill st-ok">✅ APPROVED（送交 HITL 覆核）</div>
+        <div id="simJson"></div>
+      </div>
+    </section>
+
+    <footer>
+      Hybrid TPA-Agent 專題研究團隊 · <a href="https://github.com/naz0914/IOT-DIC4" target="_blank">github.com/naz0914/IOT-DIC4</a> · 遵循 2020 A-Z SOP 與 OpenSpec SDD 規範
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lb" onclick="this.classList.remove('open')">
+    <img id="lbImg" src="" alt="放大預覽" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lb').classList.add('open');
+    }
+
+    function recalc() {
+      const w = parseFloat(document.getElementById('sW').value);
+      const wTh = parseFloat(document.getElementById('sWth').value);
+      const k = parseFloat(document.getElementById('sK').value);
+      const feePct = parseFloat(document.getElementById('sFee').value);
+
+      document.getElementById('vW').textContent = w.toFixed(2);
+      document.getElementById('vWth').textContent = wTh.toFixed(2);
+      document.getElementById('vK').textContent = k.toFixed(2);
+      document.getElementById('vFee').textContent = feePct.toFixed(2) + '%';
+
+      const entry = 63950, demandLow = 63800, tp = 65200, atr = 100, rrTh = 2.0;
+      const sl = demandLow - k * atr;
+      const stopDist = entry - sl;
+      const rr = (tp - entry) / stopDist;
+      const frictionR = ((2 * (feePct / 100)) * entry) / stopDist;
+      const eNom = w * rr - (1 - w);
+      const eNet = eNom - frictionR;
+      const approved = (w >= wTh) && (rr >= rrTh) && (eNet > 0);
+
+      const pill = document.getElementById('simStatus');
+      if (approved) {
+        pill.className = 'status-pill st-ok';
+        pill.textContent = '✅ APPROVED（送交 HITL 覆核）';
+      } else {
+        pill.className = 'status-pill st-wait';
+        pill.textContent = '🛑 WAIT / NO_TRADE（強制拒答並追蹤反事實）';
+      }
+
+      const reason = !approved
+        ? (w < wTh ? 'LOW_CALIBRATED_WINRATE' : (rr < rrTh ? 'RR_BELOW_THRESHOLD' : 'NEGATIVE_NET_EXPECTANCY'))
+        : 'ALL_GATES_PASSED';
+
+      document.getElementById('simJson').innerHTML =
+        `entry: $${entry.toFixed(1)} | sl: $${sl.toFixed(1)} | tp: $${tp.toFixed(1)}<br/>` +
+        `RR: <strong>${rr.toFixed(2)}</strong> (門檻 &ge; ${rrTh.toFixed(1)})<br/>` +
+        `E_nom: ${eNom.toFixed(2)} R | friction_cost: -${frictionR.toFixed(3)} R<br/>` +
+        `E_net: <strong style="color:${eNet > 0 ? '#34d399' : '#fb7185'}">${eNet >= 0 ? '+' : ''}${eNet.toFixed(2)} R</strong><br/>` +
+        `gate_reason: <span style="color:#38bdf8">${reason}</span>`;
+    }
+    recalc();
+  </script>
+</body>
+</html>
