@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIC6 資訊圖表｜Hybrid TPA-Agent 深度學習技術定位與 2026 前沿藍圖</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111c33;
+      --surface-alt: #162340;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --violet: #a78bfa;
+      --rose: #fb7185;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top left, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      padding: 24px;
+      min-height: 100vh;
+    }
+
+    .canvas {
+      max-width: 1440px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px;
+      padding: 28px 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .pill-cyan { background: rgba(34, 211, 238, 0.16); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.4); }
+    .pill-emerald { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .pill-amber { background: rgba(251, 191, 36, 0.16); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.4); }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #ffffff 0%, #67e8f9 65%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .meta {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Grid */
+    .grid-top {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .grid-bottom {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(22, 35, 64, 0.9) 0%, rgba(17, 28, 51, 0.95) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .card-title span.tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Panel 1: Path Map + Arrows */
+    .path-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .frontier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .frontier-item {
+      background: rgba(15, 23, 42, 0.72);
+      border-left: 4px solid var(--cyan);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .frontier-item.p2 { border-left-color: var(--emerald); }
+    .frontier-item.eval { border-left-color: var(--amber); }
+
+    .frontier-item h4 {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #f8fafc;
+    }
+
+    .frontier-item p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .exclude-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.1);
+      padding: 8px 11px;
+      border-radius: 8px;
+      line-height: 1.45;
+    }
+
+    /* Panel 2: 4-Layer Architecture */
+    .layer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .layer-box {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .layer-box.l1 { border-left: 4px solid #38bdf8; }
+    .layer-box.l2 { border-left: 4px solid #34d399; }
+    .layer-box.l3 { border-left: 4px solid #a78bfa; }
+    .layer-box.l4 { border-left: 4px solid #fbbf24; }
+
+    .layer-id {
+      font-size: 12px;
+      font-weight: 800;
+      color: #e2e8f0;
+      line-height: 1.3;
+    }
+
+    .layer-id small {
+      display: block;
+      font-weight: 600;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .layer-desc {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .layer-desc strong { color: #ffffff; }
+
+    .latency-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    .short-circuit {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #fda4af;
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px dashed rgba(251, 113, 133, 0.45);
+      border-radius: 8px;
+      padding: 7px 11px;
+    }
+
+    /* Panel 3: Evolution + T1-T5 */
+    .evo-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .evo-step {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .evo-step.active {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.55);
+    }
+
+    .evo-step .era { font-size: 10.5px; font-weight: 800; color: var(--cyan); }
+    .evo-step .name { font-size: 12.5px; font-weight: 800; margin: 2px 0; color: #fff; }
+    .evo-step .issue { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    .t-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    .t-table th, .t-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .t-table th { color: var(--cyan); font-weight: 700; font-size: 11px; }
+    .t-table td { color: #cbd5e1; }
+    .t-table td:first-child { font-weight: 800; color: #fff; white-space: nowrap; }
+
+    /* Panel 4: Frontend Selection */
+    .ui-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ui-card {
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+    }
+
+    .ui-card.primary {
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.15);
+    }
+
+    .ui-card .label {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .ui-card.primary .label { background: rgba(52, 211, 153, 0.18); color: var(--emerald); }
+    .ui-card.proto .label { background: rgba(251, 191, 36, 0.18); color: var(--amber); }
+
+    .ui-card h4 { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 6px; line-height: 1.35; }
+    .ui-card ul { padding-left: 16px; font-size: 11.5px; color: #cbd5e1; line-height: 1.5; }
+
+    .evidence-strip {
+      background: rgba(167, 139, 250, 0.11);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 11.5px;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    /* Footer KPI Bar */
+    .kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .kpi {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .kpi .val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--cyan);
+      letter-spacing: 0.4px;
+    }
+
+    .kpi.emerald .val { color: var(--emerald); }
+    .kpi.amber .val { color: var(--amber); }
+    .kpi.violet .val { color: var(--violet); }
+    .kpi.rose .val { color: var(--rose); }
+
+    .kpi .lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    @media print {
+      body { background: #0b1120; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .canvas { border-radius: 0; box-shadow: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <div class="badge-row">
+          <span class="pill pill-cyan">DIC6 資訊圖表</span>
+          <span class="pill pill-emerald">AI Success Path: P1 × P2 × Reliable Agentic AI</span>
+          <span class="pill pill-amber">BTC/USDT · ETH/USDT · 5m / 15m</span>
+        </div>
+        <h1>Hybrid TPA-Agent：深度學習技術演進定位與 2026 前沿藍圖</h1>
+        <div class="subtitle">結合確定性供需區、校準機器學習與受約束大型語言模型之可靠短線交易輔助系統</div>
+      </div>
+      <div class="meta">
+        <div><strong>專題團隊</strong>：陳柏安 · 侯佳旻 · 陳威碩 · 陳沐德 · 古富綿</div>
+        <div><strong>規範對齊</strong>：2020 A-Z SOP ＋ OpenSpec SDD</div>
+        <div><strong>專案庫</strong>：github.com/naz0914/IOT-DIC4</div>
+      </div>
+    </div>
+
+    <!-- Top Row -->
+    <div class="grid-top">
+      <!-- Panel 1: Success Path & Frontier Arrows -->
+      <div class="card">
+        <div class="card-title">
+          <span>① 深度學習技術演進定位（1986–2027）與 2026 前沿三大突破</span>
+          <span class="tag">Identify AI Success Path</span>
+        </div>
+        <div class="path-layout">
+          <!-- Crisp SVG Circle Diagram -->
+          <svg viewBox="0 0 280 260" width="100%" aria-label="AI Success Paths P1-P5">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0.05" />
+              </radialGradient>
+            </defs>
+            <!-- Outer Orbit -->
+            <circle cx="140" cy="130" r="112" fill="url(#coreGlow)" stroke="rgba(148,163,184,0.28)" stroke-dasharray="5 5" />
+            <circle cx="140" cy="130" r="68" fill="rgba(15,23,42,0.75)" stroke="rgba(34,211,238,0.45)" stroke-width="1.5" />
+
+            <!-- Highlighted P1 & P2 Circles -->
+            <circle cx="88" cy="76" r="38" fill="rgba(34,211,238,0.22)" stroke="#22d3ee" stroke-width="2.2" />
+            <text x="88" y="71" text-anchor="middle" fill="#67e8f9" font-size="12" font-weight="800">P1 主路徑</text>
+            <text x="88" y="86" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">Hybrid / MoE</text>
+
+            <circle cx="192" cy="76" r="38" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="2.2" />
+            <text x="192" y="71" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="800">P2 主路徑</text>
+            <text x="192" y="86" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">Seq / SSM</text>
+
+            <!-- Dimmed P3, P4, P5 -->
+            <circle cx="52" cy="182" r="27" fill="rgba(148,163,184,0.1)" stroke="rgba(148,163,184,0.35)" />
+            <text x="52" y="180" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">P3 最佳化</text>
+            <text x="52" y="193" text-anchor="middle" fill="#64748b" font-size="9">非核心</text>
+
+            <circle cx="140" cy="218" r="27" fill="rgba(148,163,184,0.1)" stroke="rgba(148,163,184,0.35)" />
+            <text x="140" y="216" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">P4 自監督</text>
+            <text x="140" y="229" text-anchor="middle" fill="#64748b" font-size="9">非核心</text>
+
+            <circle cx="228" cy="182" r="27" fill="rgba(148,163,184,0.1)" stroke="rgba(148,163,184,0.35)" />
+            <text x="228" y="180" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">P5 生成式</text>
+            <text x="228" y="193" text-anchor="middle" fill="#64748b" font-size="9">非核心</text>
+
+            <!-- Center Badge -->
+            <rect x="78" y="114" width="124" height="44" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="2" />
+            <text x="140" y="133" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="900">Hybrid TPA-Agent</text>
+            <text x="140" y="149" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700">P1 × P2 × Reliable AI</text>
+          </svg>
+
+          <!-- Three Frontier Arrows -->
+          <div class="frontier-list">
+            <div class="frontier-item">
+              <h4>➤ 箭頭 1｜抗隨機與低延遲（對接 P1 前沿）</h4>
+              <p>回應 ACM 2026 指出純 LLM 變異達 <strong>9.0–9.4pp</strong>：導入 <strong>Sparse MoE</strong> ＋ <strong>Temp=0</strong> ＋ <strong>FSM JSON 約束解碼</strong>，守住 800–1200ms 並將一致率推向 <strong>&gt; 95%</strong>。</p>
+            </div>
+            <div class="frontier-item p2">
+              <h4>➤ 箭頭 2｜高頻時序降噪升級（對接 P2 前沿）</h4>
+              <p>突破 Transformer O(N²) 瓶頸：於 Layer 2 引入 <strong>Selective SSM / Mamba-2</strong>（線性 <strong>O(N)</strong>）作為進階對照組，記住供需轉折、遺忘盤整雜訊。</p>
+            </div>
+            <div class="frontier-item eval">
+              <h4>➤ 箭頭 3｜抗洩漏與風控可靠性（2026 評估前沿）</h4>
+              <p>借鏡 FinForesight（PIT 縮減 <strong>76%</strong> 洩漏偏差）與 SEBI（<strong>87.7%</strong> 虧損）：導入 <strong>PIT 時點隔離</strong>、<strong>2025-10 190億美元清算壓測</strong>與 <code>WAIT</code> 機會成本量化。</p>
+            </div>
+          </div>
+        </div>
+        <div class="exclude-note">
+          <strong>與 P3 / P4 / P5 之邊界區隔：</strong>本專題聚焦 5m/15m 高頻非平穩時序之「決策可靠性、機率校準與可重現性」，不以底層最佳化器（P3）、大規模預訓練表徵（P4）或影像擴散生成（P5）為研究重心。
+        </div>
+      </div>
+
+      <!-- Panel 2: Proposed Scheme 4-Layer Architecture -->
+      <div class="card">
+        <div class="card-title">
+          <span>② Proposed Scheme：四層八模組解耦混合架構</span>
+          <span class="tag">數值與語意徹底分離</span>
+        </div>
+        <div class="layer-stack">
+          <div class="layer-box l1">
+            <div class="layer-id">Layer 1<small>輸入與時點守門</small></div>
+            <div class="layer-desc"><strong>1.1 參數配置</strong>（R<sub>tol</sub>≤5%、手續費 0.04%）＋ <strong>1.2 資料擷取</strong>（嚴格 <code>close_time ≤ t</code> PIT 隔離與心跳監控）</div>
+            <div class="latency-badge">&lt; 50 ms</div>
+          </div>
+          <div class="layer-box l2">
+            <div class="layer-id">Layer 2<small>空間與勝率引擎</small></div>
+            <div class="layer-desc"><strong>2.1 確定性供需區</strong>（雙指針＋Volume Profile HVN＋S/R Flip）＋ <strong>2.2 校準 XGBoost</strong>（Brier Score）<em>＋ Mamba-2 對照插槽</em></div>
+            <div class="latency-badge">&lt; 20 ms</div>
+          </div>
+          <div class="layer-box l3">
+            <div class="layer-id">Layer 3<small>受約束語意推理</small></div>
+            <div class="layer-desc"><strong>3.1 Price Action 知識庫</strong>（Pinbar / Sweep / ChoCh）＋ <strong>3.2 LLM CoT 代理人</strong>（MoE ＋ Temp=0 ＋ JSON 約束解碼，禁算數值）</div>
+            <div class="latency-badge">0.8–1.2 s</div>
+          </div>
+          <div class="layer-box l4">
+            <div class="layer-id">Layer 4<small>程式風控與覆核</small></div>
+            <div class="layer-desc"><strong>4.1 程式化風控</strong>（ATR SL/TP、RR≥2.0、含成本 E&gt;0、三級降級）＋ <strong>4.2 HITL 覆核介面</strong>（決策證據鏈與人工核准）</div>
+            <div class="latency-badge">&lt; 10 ms</div>
+          </div>
+        </div>
+        <div class="short-circuit">
+          <strong>⚡ 雙重防呆短路閘道：</strong>若 Layer 2 條件勝率 <code>W &lt; 0.55</code>、Layer 3 結構證據不足、Layer 4 <code>RR &lt; 2.0 / E ≤ 0</code> 或 API 逾時，一律強制輸出 <strong><code>WAIT / NO_TRADE</code></strong> 並寫入反事實機會成本追蹤。
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row -->
+    <div class="grid-bottom">
+      <!-- Panel 3: Financial AI Evolution & T1-T5 -->
+      <div class="card">
+        <div class="card-title">
+          <span>③ 金融 AI 演進匯流與 DIC6 技術總覽（T1–T5）</span>
+          <span class="tag">Article Summary Mapping</span>
+        </div>
+        <div class="evo-stepper">
+          <div class="evo-step">
+            <div class="era">1990s · 第 1 代</div>
+            <div class="name">規則技術指標</div>
+            <div class="issue">EMA/RSI 確定性高，但滯後且無空間結構感</div>
+          </div>
+          <div class="evo-step">
+            <div class="era">2010s · 第 2 代</div>
+            <div class="name">純 ML 表格模型</div>
+            <div class="issue">XGBoost 具非線性算力，但缺情境與假突破判讀</div>
+          </div>
+          <div class="evo-step">
+            <div class="era">2024 · 第 3 代</div>
+            <div class="name">純 LLM 多代理人</div>
+            <div class="issue">TradingAgents 具推理，但隨機變異達 9.4pp 且易幻覺</div>
+          </div>
+          <div class="evo-step active">
+            <div class="era">2026 · 第 4 代</div>
+            <div class="name">Hybrid TPA-Agent</div>
+            <div class="issue">解耦分工、PIT 防洩漏、約束解碼與強制不交易</div>
+          </div>
+        </div>
+        <table class="t-table">
+          <thead>
+            <tr>
+              <th>維度</th>
+              <th>核心技術與代表文獻</th>
+              <th>本專題落點與 2026 前沿對接</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>T1 系統架構 (P1)</td>
+              <td>XGBoost (2016) · Mixtral MoE (2024) · Outlines (2023)</td>
+              <td>四層解耦混合架構 ＋ Sparse MoE ＋ FSM 約束解碼</td>
+            </tr>
+            <tr>
+              <td>T2 序列建模 (P2)</td>
+              <td>Transformer (2017) · Mamba-2 SSD (Dao &amp; Gu, 2024)</td>
+              <td>5m/15m 非平穩 OHLCV ＋ Selective SSM O(N) 高頻降噪對照</td>
+            </tr>
+            <tr>
+              <td>T3 空間與機率</td>
+              <td>Brooks (2012) · arXiv:2407.11786 · Volume Profile HVN</td>
+              <td>確定性供需區狀態機 ＋ Platt/Isotonic 機率校準 (Brier Score)</td>
+            </tr>
+            <tr>
+              <td>T4 可重現推理</td>
+              <td>CoT (2022) · Koviazin (ACM '26) · FinForesight (2026)</td>
+              <td>唯讀 JSON CoT 審查 ＋ PIT 時點隔離 ＋ 跨輪一致率檢驗</td>
+            </tr>
+            <tr>
+              <td>T5 風控與介面</td>
+              <td>SEBI (2026, 87.7%) · Almeida (2024) · Reuters (2025-10)</td>
+              <td>含 0.04% 費率正期望值、190 億清算壓測 ＋ Lightweight Charts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Panel 4: Frontend Selection -->
+      <div class="card">
+        <div class="card-title">
+          <span>④ Module 4.2 人工覆核前端選型（Human-in-the-Loop）</span>
+          <span class="tag">1.5 秒即時證據核對</span>
+        </div>
+        <div class="ui-compare">
+          <div class="ui-card primary">
+            <span class="label">首選方案 · 實戰與作品集級</span>
+            <h4>Next.js (React) + TypeScript<br>+ TradingView Lightweight Charts + Tailwind</h4>
+            <ul>
+              <li>Canvas 渲染 <strong>60fps 零卡頓</strong>，原生支援高頻 K 線與成交量。</li>
+              <li>精準疊加「未回測供需區矩形」與「Entry / SL / TP 水平價位線」。</li>
+              <li>WebSocket / SSE 同步串流報價、XGBoost 勝率與 LLM CoT 證據鏈。</li>
+              <li>完整寫入不可竄改之人工核准／拒單覆核日誌。</li>
+            </ul>
+          </div>
+          <div class="ui-card proto">
+            <span class="label">快速原型 · 課堂專題級</span>
+            <h4>Streamlit (Python)<br>+ streamlit-lightweight-charts / Plotly</h4>
+            <ul>
+              <li>與後端 Python（供需區引擎、XGBoost、風控）<strong>100% 同語言無縫銜接</strong>。</li>
+              <li>內建滑桿即時展示 W<sub>min</sub>、RR<sub>min</sub>、k<sub>ATR</sub> 敏感度分析。</li>
+              <li>快速產出消融實驗對比表與反事實 <code>WAIT</code> 統計圖。</li>
+              <li>適合 1–2 週緊迫交件與全組 Python 開發主力。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="evidence-strip">
+          <strong>🔍 HITL 核對核心要素（單一畫面同步呈現）：</strong>
+          ① PIT 時點鎖定戳記與設定雜湊（<code>SHA-256</code>） ｜ ② K 線 ＋ 未回測供需區色塊 ＋ ATR 停損停利線 ｜ ③ 校準後勝率 <code>W</code> 與含成本期望值 <code>E</code> ｜ ④ LLM CoT 價格行為證據鏈 ｜ ⑤ <code>APPROVE</code> / <code>KEEP WAIT</code> 確認鈕。
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom KPI Strip -->
+    <div class="kpi-bar">
+      <div class="kpi">
+        <div class="val">&lt; 1.5 s</div>
+        <div class="lbl">端到端決策延遲預算（LLM 0.8–1.2s）</div>
+      </div>
+      <div class="kpi emerald">
+        <div class="val">&gt; 95%</div>
+        <div class="lbl">重複執行決策一致率目標（RQ3）</div>
+      </div>
+      <div class="kpi violet">
+        <div class="val">0%</div>
+        <div class="lbl">程式化風控數值幻覺與格式違規</div>
+      </div>
+      <div class="kpi amber">
+        <div class="val">≤ 12%</div>
+        <div class="lbl">含 0.04% Taker 成本最大回撤 MDD</div>
+      </div>
+      <div class="kpi rose">
+        <div class="val">0 筆</div>
+        <div class="lbl">Point-in-Time 未來資訊洩漏（PIT）</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
