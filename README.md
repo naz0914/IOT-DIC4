@@ -16,7 +16,24 @@
 * **指導規範**：**2020 A-Z SOP 學術論文寫作標準** ＋ **OpenSpec Spec-Driven Development (SDD)**
 * **GitHub 專案庫**：`https://github.com/naz0914/IOT-DIC4.git`
 * **重構文件導覽**：[`DESIGN.md`](./DESIGN.md) ｜ [`ICEIB paper/main.tex`](./ICEIB%20paper/main.tex) ｜ [`openspec/changes/iceib-paper-a2z/`](./openspec/changes/iceib-paper-a2z/proposal.md) ｜ [`openspec/changes/refactor-hybrid-tpa-agent/`](./openspec/changes/refactor-hybrid-tpa-agent/proposal.md) ｜ [`docs/abstract.md`](./docs/abstract.md) ｜ [`docs/introduction.md`](./docs/introduction.md) ｜ [`docs/related-work.md`](./docs/related-work.md) ｜ [`docs/deep-research.md`](./docs/deep-research.md) ｜ [`docs/references.md`](./docs/references.md)
-* **🔥 DIC6 專題成果總覽（Part 1–Part 4 全套交付）**：[**DIC6 專屬 README (`docs/README.md`)**](./docs/README.md) ｜ [**互動展示網站 (GitHub Pages)**](https://naz0914.github.io/IOT-DIC4/) ｜ [Part 1 PDF](./docs/DIC6_Part1_Hybrid_TPA_Agent_Path_and_Proposal.pdf) ｜ [Part 2 PDF](./docs/DIC6_Part2_Hybrid_TPA_Agent.pdf) ｜ [Part 3 PDF](./docs/DIC6_Part3_Hybrid_TPA_Agent_Uncertainty_Reliability.pdf) ｜ [Part 4 PDF](./docs/DIC6_Part4_Hybrid_TPA_Agent_MOOC_and_Prototype.pdf) ｜ [全景資訊圖表](./docs/DIC6_Infographic.png)
+
+---
+
+## 👨‍🏫 DIC6 繳交檔案與老師快速審閱總表（Teacher Inspection & Submission Hub）
+
+> **一鍵下載完整合訂本（推薦老師審閱）**：👉 [**`docs/DIC6_Complete_Submission.pdf`（27 頁完整合訂本｜含封面目錄與 PDF 書籤）**](./docs/DIC6_Complete_Submission.pdf)  
+> **DIC6 專屬圖文首頁**：[`docs/README.md`](./docs/README.md) ｜ **互動展示網站（GitHub Pages）**：[https://naz0914.github.io/IOT-DIC4/](https://naz0914.github.io/IOT-DIC4/)
+
+| 繳交分類 | 對應老師規定／白板項目 | 檔案內容摘要 | PDF（推薦閱覽） | Word (`.docx`) | Markdown / 程式 / 圖檔連結 |
+| :---: | :--- | :--- | :---: | :---: | :--- |
+| **合訂本** | **DIC6 完整單檔繳交版** | 封面目錄檢核表 ＋ **Part 1–4 完整合併（共 27 頁，含 PDF 書籤導覽）** | [**下載完整 PDF**](./docs/DIC6_Complete_Submission.pdf) | — | [`docs/README.md`](./docs/README.md) ｜ [`docs/index.html`](./docs/index.html) |
+| **Part 1** | **說明 1｜AI Success Path ＋ 定位研究發展 ＋ 論文章節** | 1986–2027 **十大 AI 成功路線（34 種技術＋年份）**、基礎回溯、小眾避坑檢核、2026 前沿三大箭頭、**Intro / Related Work / Proposed Scheme 增修稿**、HITL 前端選型與對話摘要 | [Part 1 PDF](./docs/DIC6_Part1_Hybrid_TPA_Agent_Path_and_Proposal.pdf) | [Part 1 DOCX](./docs/DIC6_Part1_Hybrid_TPA_Agent_Path_and_Proposal.docx) | [`DIC6_Report.md`](./docs/DIC6_Report.md) |
+| **Part 2** | **說明 2｜Article Summary Table ＋ 深度學術討論** | **13 篇經核實核心文獻／事件／技術脈絡總表**（SEBI、Reuters、ACM 2026、FinForesight、Deep Ensembles/ECE、Almeida、Mamba-2 等）＋ **約 5,000 字六大深度學術與工程討論** | [Part 2 PDF](./docs/DIC6_Part2_Hybrid_TPA_Agent.pdf) | [Part 2 DOCX](./docs/DIC6_Part2_Hybrid_TPA_Agent.docx) | [`DIC6_Part2_Report.md`](./docs/DIC6_Part2_Report.md) |
+| **Part 3** | **Proposed Scheme 進階理論（不確定性、校準與可靠性）** | **IEEE 規格英文專章**：5 大不確定性拆解、Platt/Isotonic 校準＋BS/ECE、含 0.04% Taker 手續費淨期望值 $E^{\text{net}}_t$、跨次一致率 CR、**Algorithm 1 三級降級虛擬碼**與 LAR/NAV 公式 | [Part 3 PDF](./docs/DIC6_Part3_Hybrid_TPA_Agent_Uncertainty_Reliability.pdf) | [Part 3 DOCX](./docs/DIC6_Part3_Hybrid_TPA_Agent_Uncertainty_Reliability.docx) | [`DIC6_Part3_Uncertainty_and_Reliability.md`](./docs/DIC6_Part3_Uncertainty_and_Reliability.md)<br>[原始初稿存檔](./docs/HybridTPAAgentUncertaintyandReliabilitySection.pdf) |
+| **Part 4** | **白板 Part 4｜MIT 網課（配合 ChatGPT 教案）互動** | 老師 Flow Matching (`P5`) SOP 雙軌對照、**MIT 6.S191 (2026) 六章節學習地圖**、**UC Berkeley CS294-196** 三頁簡報講稿、**5 大視覺圖表**與實機驗證之 Layer 3 約束解碼 Python 原型 | [Part 4 PDF](./docs/DIC6_Part4_Hybrid_TPA_Agent_MOOC_and_Prototype.pdf) | [Part 4 DOCX](./docs/DIC6_Part4_Hybrid_TPA_Agent_MOOC_and_Prototype.docx) | [`DIC6_Part4_MOOC_Interactive_Study.md`](./docs/DIC6_Part4_MOOC_Interactive_Study.md)<br>[`dic6_part4_layer3_demo.py`](./docs/dic6_part4_layer3_demo.py) |
+| **資訊圖表** | **繳交規定｜資訊圖表（老師規定）** | **2x Retina 零錯字全景資訊圖表主圖** ＋ 向量列印原檔 ＋ AI 插畫備選版 | — | — | [**全景資訊圖表 PNG**](./docs/DIC6_Infographic.png) ｜ [HTML 原檔](./docs/DIC6_Infographic.html) ｜ [AI 備選版](./docs/DIC6_Infographic_AI.jpg) |
+| **Part 4 圖輯** | **MIT 網課學習地圖與架構視覺圖（5 張）** | 仿課堂截圖之六章節彩色地圖 ＋ SOP 雙軌圖 ＋ 序列演進圖 ＋ Compound AI 三護欄 ＋ 消融對照圖 | — | — | [圖 1 SOP](./docs/DIC6_Part4_Fig1_SOP_Map.png) ｜ [**圖 2 學習地圖**](./docs/DIC6_Part4_Learning_Map.png) ｜ [圖 3 序列演進](./docs/DIC6_Part4_Fig3_Seq_Evolution.png) ｜ [圖 4 三護欄](./docs/DIC6_Part4_Fig4_Compound_Guardrails.png) ｜ [圖 5 消融](./docs/DIC6_Part4_Fig5_Roadmap_Ablation.png) |
+| **課堂紀錄** | **白板規定原圖** | 老師課堂白板四大部分手寫規範存檔 | — | — | [`docs/S__122265611.jpg`](./docs/S__122265611.jpg) |
 
 ---
 

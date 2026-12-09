@@ -19,8 +19,11 @@
 
 ## 📂 DIC6 四大 PART 完整交付總覽（對齊課堂白板要求）
 
+> **📥 一鍵下載完整合訂本（推薦老師審閱）**：[**`DIC6_Complete_Submission.pdf`（27 頁完整合訂本｜含封面目錄檢核表與 PDF 書籤）**](./DIC6_Complete_Submission.pdf)
+
 | DIC6 部分 | 對應課堂白板要求 | 核心內容亮點 | 推薦繳交 PDF | 可編輯 Word | Markdown / 程式原檔 |
 | :---: | :--- | :--- | :---: | :---: | :--- |
+| **合訂本** | **DIC6 單檔完整繳交版** | 封面目錄檢核表 ＋ Part 1–4 完整合併（共 27 頁，含 PDF 書籤） | [**完整合訂 PDF**](./DIC6_Complete_Submission.pdf) | — | [`index.html`](./index.html)（互動網頁版） |
 | **Part 1** | **脈絡搞清楚 ＋ 定位研究發展** | Top-Down **十大 AI 成功路線（`S1–S10`，34 種技術＋年份）**、基礎知識回溯、小眾避坑檢核、圓內座標→2026 三大箭頭、論文章節增修（Intro / Related Work / Proposed Scheme）與前端選型 | [PDF](./DIC6_Part1_Hybrid_TPA_Agent_Path_and_Proposal.pdf) | [DOCX](./DIC6_Part1_Hybrid_TPA_Agent_Path_and_Proposal.docx) | [DIC6_Report.md](./DIC6_Report.md) |
 | **Part 2** | **Article Summary Table（研究相關）＋ 深度討論** | **13 篇核實核心文獻／事件／技術脈絡總表** ＋ **約 5,000 字六大深度學術與工程討論**（SEBI 87.7%、Reuters 190 億清算、ACM 2026 重現性、FinForesight PIT、反事實 `WAIT` 與 HITL 前端） | [PDF](./DIC6_Part2_Hybrid_TPA_Agent.pdf) | [DOCX](./DIC6_Part2_Hybrid_TPA_Agent.docx) | [DIC6_Part2_Report.md](./DIC6_Part2_Report.md) |
 | **Part 3** | **不確定性、機率校準與決策可靠性（IEEE 專章）** | 5 大不確定性拆解、Platt/Isotonic 校準＋**BS & ECE**、含 0.04% Taker 費率淨期望值 $E^{\text{net}}_t$、跨次一致率 **CR**、**Algorithm 1** 三級降級虛擬碼、反事實 **LAR/NAV** 與 13 篇完整引文 | [PDF](./DIC6_Part3_Hybrid_TPA_Agent_Uncertainty_Reliability.pdf) | [DOCX](./DIC6_Part3_Hybrid_TPA_Agent_Uncertainty_Reliability.docx) | [DIC6_Part3_Uncertainty_and_Reliability.md](./DIC6_Part3_Uncertainty_and_Reliability.md) |
