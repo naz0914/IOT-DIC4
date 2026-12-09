@@ -21,6 +21,10 @@
 | **7** | *FinForesight: Assessing Information Leakage and LLM Financial Prediction Capabilities* | 2026.11｜arXiv Preprint | 涵蓋中、美、港市場 1,119 筆任務與 22 種模型／代理流程：27 組時間比較中有 25 組訓練期題目優於截止後題目；引入時點控制後，回測與即時分數差距自 0.1203 降至 0.0285（縮小約 76%） | 屬預印本且任務型態不同於 5m/15m 高頻短線交易，僅適合借鏡其評估方法，不宜直接套用其績效數據 | 揭露「回憶能力偽裝成預測能力」之風險，促使本研究導入 Point-in-Time 時點控制回測與前瞻模擬交易，並分離評估推理與預測能力 |
 | **8** | *Deep Learning Success Path P1: Network Architecture* | 1986–2027｜技術演進脈絡 | 從 MLP → LeNet → AlexNet → VGG → ResNet → ViT → KAN，於 2026–2027 演進至 **MoE 與 Hybrid Architecture（混合架構）** | 單一端到端深層架構難以同時兼顧精確數值約束、低延遲推論與複雜語意邏輯 | 界定 Hybrid TPA-Agent 之系統主軸定位：以四層八模組解耦架構實現廣義 Hybrid Architecture，並對接輕量 MoE 與結構化約束解碼 |
 | **9** | *Deep Learning Success Path P2: Sequential Modeling* | 1990–2027｜技術演進脈絡 | 從 RNN → LSTM → GRU → Attention → Transformer → S4 → Mamba → Mamba-2，於 2026–2027 演進至 **Selective SSM / Hybrid SSM** | 傳統 Transformer 具 $O(N^2)$ 複雜度，在高頻長序列金融雜訊中易超時且受無關波動干擾 | 對應 5m/15m OHLCV 非平穩時序處理需求，提供未來於 Layer 2 導入線性複雜度 $O(N)$ Selective SSM 作為高頻降噪對照組之升級路徑 |
+| **10** | *Simple and Scalable Predictive Uncertainty Estimation Using Deep Ensembles* | 2017｜Lakshminarayanan et al. (NeurIPS) | 提出非貝葉斯預測不確定性估計框架，區分隨機（Aleatoric）與認知（Epistemic）不確定性，確立 **Brier Score** 等嚴格評分規則之校準檢驗標準 | 原文聚焦深層神經網路整合推論，尚未涵蓋金融交易摩擦與 LLM 代理人之生成隨機性 | 構成 DIC6 第三部分（不確定性與可靠性專章）之機率校準理論基石，支撐 Layer 2 勝率輸出之 Brier Score 稽核 |
+| **11** | *On Calibration of Modern Neural Networks* | 2017｜Guo et al. (ICML) | 揭露高容量現代模型普遍存在過度自信（Miscalibration）現象，提出 **Expected Calibration Error (ECE)** 與 Temperature Scaling 後處理校準方法 | 僅保證邊際機率校準，無法自動消除金融市場結構斷裂（OOD）導致的實盤分佈飄移 | 補齊 Layer 2.2 條件勝率 $W_t$ 之時序 Platt/Isotonic 校準與 ECE 稽核，避免高估勝率扭曲正期望值風控閘道 |
+| **12** | *Cryptocurrency Market Microstructure: A Systematic Literature Review* | 2023/2024｜Almeida & Gonçalves (*Annals of Operations Research*) | 系統性綜述 138 篇加密貨幣微觀結構研究，剖析買賣價差、盤口深度與手續費滑點對日內策略淨報酬之決定性侵蝕 | 屬計量文獻綜述，未提出結合確定性供需區與受約束 LLM 代理人之混合決策系統 | 支撐本專題捨棄高雜訊 `1m` 週期（鎖定 `5m/15m`），並於淨期望值公式 $E^{\text{net}}_t$ 嚴格納入單邊 0.04% Taker 費率與滑點 |
+| **13** | *Efficient Guided Generation for LLMs (Outlines)* & *Transformers are SSMs (Mamba-2)* | 2023–2024｜Willard & Louf (arXiv) / Dao & Gu (ICML '24) | Outlines 以有限狀態機（FSM）詞彙遮罩實現 **100% JSON Schema 合規約束解碼**；Mamba-2 以狀態空間對偶達成線性 $O(N)$ 複雜度且提速 **2–8×** | 約束解碼僅保證語法合規不保證交易邏輯正確；Mamba-2 尚待於加密短線高雜訊環境實證對照 | 直接落實本專題指向 2026 前沿的兩大工程支柱：Layer 3 零格式錯誤約束解碼（`S1/S6`）與 Layer 2 進階時序降噪對照組（`S2`） |
 
 ---
 
@@ -44,7 +48,7 @@
 
 其次檢視 **P2（Sequential Modeling）** 的演進脈絡：序列建模歷經 RNN（1990）、LSTM（1997）、GRU（2014），直到 Attention（2014）與 Transformer（2017）徹底改變了長距離依賴的建模方式。然而，當應用場景來到 BTC/USDT 與 ETH/USDT 的 5 分鐘與 15 分鐘高頻 OHLCV 金融時序時，標準 Transformer 面臨兩項結構性困境：其一，自注意力機制的時間與空間複雜度為 $O(N^2)$，在回溯較長歷史視窗以尋找高階支撐壓力時，會迅速消耗短線決策寶貴的延遲預算；其二，金融高頻 K 線充斥做市商微觀雜訊與隨機漫步波動，全連接注意力容易對無關盤整雜訊過度擬合。這也解釋了為何 P2 在 2021 至 2027 年間自 S4（2021）、Mamba（2023）、Mamba-2（2024）一路演進至 **Selective SSM（選擇性狀態空間模型）與 Hybrid SSM**。Selective SSM 具備依輸入動態調整狀態保留與遺忘的閘控機制，能在線性時間複雜度 $O(N)$ 下「記住關鍵供需區轉折與放量突破、主動遺忘低波動盤整雜訊」。對 Hybrid TPA-Agent 而言，現階段先以「確定性雙指針演算法 + XGBoost」作為可完全重現且執行時間小於 20 毫秒的高效核心，同時在技術路線圖上保留將 **Selective SSM（如 Mamba-2）** 納入 Layer 2 進階時序特徵編碼器對照組的擴充介面，用以實證檢驗最前沿的深度序列模型是否真能在高頻雜訊中超越結構化供需特徵。
 
-同時，明確界定「本專題不屬於哪些路徑」與界定核心落點同等重要。在 P1–P5 的光譜中，本計畫並非設計新的梯度下降最佳化器或低精度訓練演算法（P3：Training Optimization），亦非建構大規模自監督預訓練基礎模型（P4：Representation Learning），更非進行單步影像或擴散生成（P5：Generative Learning）。清楚劃出這道邊界，能讓指導教授與評審委員一眼辨識本專題的工程重心與學術切入點，避免研究範圍發散。
+同時，明確界定「本專題不屬於哪些路徑」與「是否誤用冷門小眾技術」和界定核心落點同等重要。若將視野進一步擴展至 DIC6 第一部分所整理的 **Top-Down 十大 AI 成功路線（`S1–S10`，涵蓋 34 種代表技術與演進年份）**，本專題選用的所有核心技術——確定性供需區混合架構與 Sparse MoE（`S1`）、Selective SSM / Mamba-2 對照插槽（`S2`）、CoT 與 FSM 約束解碼（`S6`）、Deep Ensembles / ECE 校準與 PIT 防洩漏（`S8`）、以及 XGBoost 梯度提升樹（`S10`）——**百分之百位於主流成功路線之中，未依賴任何孤立冷門或已被淘汰的小眾模型**，並已逐一完成自 1986 MLP / 1990 RNN / 1999 Platt / 2016 XGBoost 以降的基礎知識回溯。反之，本計畫明確排除底層最佳化器設計（`S3`/`P3`）、大規模自監督預訓練（`S4`/`P4`）、影像擴散與 Flow Matching 生成（`S5`/`P5`）、3D 電腦視覺（`S7`），亦刻意不採用純端到端強化學習黑箱下單（`S9`，因高頻非平穩環境獎勵稀疏且缺乏人類可稽核之價格行為證據鏈）。清楚劃出這道邊界，能讓指導教授與評審委員一眼辨識本專題的工程重心與學術切入點，避免研究範圍發散。
 
 ---
 

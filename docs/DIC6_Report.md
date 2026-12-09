@@ -1,74 +1,110 @@
-# DIC6 專題研究報告：深度學習技術演進路徑、潛在技術選型與論文章節整合
+# DIC6 第一部分：深度學習十大成功路線脈絡、研究定位與論文章節整合
 
 > **專題名稱**：**Hybrid TPA-Agent**（Hybrid Technical & Price Action Agent）  
 > **中文題目**：結合確定性供需區、機器學習與大型語言模型之可靠短線交易輔助系統  
 > **專題組員**：7115056027 陳柏安、7114056115 侯佳旻、7114068023 陳威碩、7114068027 陳沐德、7115068026 古富綿  
 > **專案 GitHub**：`https://github.com/naz0914/IOT-DIC4.git`  
-> **撰寫依據**：2020 A-Z SOP 學術寫作規範、OpenSpec 規格驅動開發（SDD）與 **DIC6 課程繳交要求**
+> **撰寫依據**：**DIC6 白板四大要求（Part 1 脈絡搞清楚、Part 2 定位自己的研究發展、Part 3 Article Summary Table、Part 4 MIT 網課互動）** ＋ **2020 A-Z SOP** ＋ **OpenSpec SDD**
 
 ---
 
-## 📋 DIC6 作業要求與繳交檢核表（Submission Checklist）
+## 📋 DIC6 完整作業檢核表（對齊老師白板與錄音重點）
 
-| DIC6 要求項目 | 對應本報告章節 / 交付檔案 | 狀態 |
+| DIC6 白板與口述重點 | 對應本專案交付位置 | 狀態 |
 | :--- | :--- | :---: |
-| **任務 1**：Identify which success path for AI techniques | **第一章**（1986–2027 深度學習五大路徑 `P1–P5` 判別、`P1 × P2` 圓內定位與 2026 前沿三大箭頭） | ✅ 完成 |
-| **任務 2**：Find potential techniques for you to use & Article Summary Table | **第二章**（核心與 2026 前沿潛在技術選型、前端 HITL 選型評比、`T1–T5` 總覽表與 **12 篇核實文獻 Article Summary Table**） | ✅ 完成 |
-| **繳交 1**：對話（AI 協作探索紀錄） | **第五章**（對話脈絡與收斂決策摘要，可直接附於完整對話紀錄首頁） | ✅ 完成 |
-| **繳交 2a**：Part of Intro / Related Work / Proposed Scheme for Final Project | **第三章**（可直接併入期末專題論文之 Intro、Related Work、Proposed Scheme 完整增修稿） | ✅ 完成 |
-| **繳交 2b**：Article Summary Table | **第二章 2.3 節**（含 AI 技術演進、2026 前沿方法與金融領域實證） | ✅ 完成 |
-| **繳交 2c**：資訊圖表（老師規定） | **第四章** ＋ 高解析零錯字主圖 [`docs/DIC6_Infographic.png`](./DIC6_Infographic.png) ＋ 可列印向量源檔 [`docs/DIC6_Infographic.html`](./DIC6_Infographic.html) ＋ AI 視覺海報備選版 [`docs/DIC6_Infographic_AI.jpg`](./DIC6_Infographic_AI.jpg) | ✅ 完成 |
+| **Part 1｜脈絡搞清楚**：以 Top-Down 方式整理 **十大 AI / 深度學習成功路線（涵蓋 30+ 種技術與演進年份 1986–2027）**，回溯核心技術基礎知識並確認無採用小眾冷門技術 | **本報告第一章（1.1–1.4 節）** ＋ 視覺化資訊圖表 [`docs/DIC6_Infographic.png`](./DIC6_Infographic.png) | ✅ 完成 |
+| **Part 2｜定位自己的研究發展（圓內座標 → 2026–2027 箭頭）**：界定 Hybrid TPA-Agent 之核心路徑、排除非核心路徑、提出三大 2026 前沿突破與論文章節增修稿（Intro / Related Work / Proposed Scheme + HITL 前端選型） | **本報告第一章（1.5 節）、第二章、第三章** ＋ [`DIC6_Part1_Hybrid_TPA_Agent_Path_and_Proposal.pdf`](./DIC6_Part1_Hybrid_TPA_Agent_Path_and_Proposal.pdf) | ✅ 完成 |
+| **Part 3｜Article Summary Table（研究相關）＋ 深度討論 ＋ 不確定性與可靠性** | **本報告第二章 2.3 節** ＋ **第二部分報告** [`DIC6_Part2_Hybrid_TPA_Agent.pdf`](./DIC6_Part2_Hybrid_TPA_Agent.pdf) ＋ **第三部分報告** [`DIC6_Part3_Hybrid_TPA_Agent_Uncertainty_Reliability.pdf`](./DIC6_Part3_Hybrid_TPA_Agent_Uncertainty_Reliability.pdf) | ✅ 完成 |
+| **繳交項目｜資訊圖表（老師規定）＋ 對話紀錄** | **第四章（高解析 2x PNG / HTML / AI 備選圖）** ＋ **第五章（AI 協作對話脈絡摘要）** | ✅ 完成 |
 
 ---
 
-# 第一章、AI 技術成功路徑識別（Identify AI Success Path, 1986–2027）
+# 第一章、Top-Down 深度學習與 AI 十大成功路線脈絡與研究定位（1986–2027）
 
-## 1.1 深度學習與金融 AI 技術演進脈絡
+## 1.1 十大 AI / 深度學習成功路線全景圖（Top 10 Success Paths，涵蓋 34 種代表技術與年份）
 
-回顧 1986 年至 2027 年深度學習與金融人工智慧的技術版圖，與高頻短線加密貨幣交易輔助最直接相關的演進可梳理為兩條核心技術主軸，並於 2026 年匯流至「可靠性與可重現性」的實證轉折點：
+依循課堂強調之 **Top-Down Approach（先打開全景技術地圖與演進目錄 → 標記各技術出現年份 → 再收斂至本專題落點）**，下表完整梳理 1986 年至 2027 年深度學習與現代 AI 領域之 **十大成功路線（`S1–S10`）**，涵蓋逾 30 種關鍵技術里程碑：
 
-1. **架構演進主軸（`P1` Network Architecture）**：從早期多層感知器與卷積神經網路（MLP → LeNet → AlexNet → VGG → ResNet），進展至打破單一空間歸納偏置的 ViT 與 KAN；進入 2026–2027 年，業界與學界不再盲目追求單一端到端萬能黑箱模型，而是全面轉向 **MoE（Mixture of Experts，混合專家）與 Hybrid Architecture（混合架構）**，強調不同專長子模組之解耦分工與稀疏低延遲運算。
-2. **序列建模主軸（`P2` Sequential Modeling）**：從 RNN、LSTM、GRU 演進至 Attention 與 Transformer（Vaswani et al., 2017），成功建模長距離相依性；然而面對高頻、長序列且高雜訊的 5m/15m 金融 K 線時，Transformer 的 $\mathcal{O}(N^2)$ 複雜度與全局注意力對雜訊過度敏感的特性成為瓶頸，促使 2024–2027 技術前沿轉向具備選擇性記憶與線性複雜度 $\mathcal{O}(N)$ 的 **Selective SSM / Hybrid SSM（如 Mamba-2）**（Dao & Gu, 2024）。
-3. **金融交易 AI 應用匯流（2026 實證轉折點）**：量化交易系統依序歷經「第一代：規則型技術指標（滯後、無空間結構）」→「第二代：純表格機器學習（如 XGBoost，缺空間座標與市場脈絡）」→「第三代：純 LLM 多代理人（如 TradingAgents，具情境推理但飽受生成隨機性與數值幻覺困擾）」。2026 年兩項關鍵實證——ACM ICAIF '26 之 TradingAgents 重現性研究（Koviazin et al., 2026）揭露 `temperature=1` 下累積報酬標準差高達 **9.0–9.4 個百分點**，以及 FinForesight（2026）揭露 **25/27 組**歷史比較存在資訊洩漏——共同宣示金融 AI 的研究重心已正式邁入**「可重現、嚴格時點控制（PIT）、數值與語意解耦」**的第四代混合架構階段。
+| 路線編號 | 成功路線名稱（Success Path） | 經典至前沿技術演進時間軸（含代表年份，共 34 種技術） | 本專題歸屬 |
+| :---: | :--- | :--- | :---: |
+| **`S1`** | **網路架構演進**<br>*(對應原 `P1` Network Architecture)* | MLP (1986) → LeNet (1998) → AlexNet (2012) → VGG (2014) → ResNet (2015) → ViT (2020) → KAN (2024) → **Sparse MoE & Hybrid Architecture (2024–2027)** | ⭐ **核心主路徑** |
+| **`S2`** | **序列建模演進**<br>*(對應原 `P2` Sequential Modeling)* | RNN (1990) → LSTM (1997) → GRU (2014) → Attention (2014) → Transformer (2017) → S4 (2021) → Mamba (2023) → **Mamba-2 / Selective & Hybrid SSM (2024–2027)** | ⭐ **核心主路徑** |
+| **`S3`** | **訓練最佳化演進**<br>*(對應原 `P3` Optimization)* | SGD (1951) → Momentum (1964) → Adam (2014) → AdamW (2017) → Mixed Precision / FP8 & Second-Order / Muon (2023–2027) | ❌ 非研究重心 |
+| **`S4`** | **自監督與表徵學習**<br>*(對應原 `P4` Representation / SSL)* | Word2Vec (2013) → BERT (2018) → SimCLR (2020) → MAE (2021) → CLIP / Multimodal Foundation Pre-training (2021–2027) | ❌ 非研究重心 |
+| **`S5`** | **生成式模型演進**<br>*(對應原 `P5` Generative Modeling)* | VAE (2013) → GAN (2014) → DDPM Diffusion (2020) → Latent Diffusion (2022) → **Flow Matching / Consistency Models (2023–2027)** | ❌ 非研究重心 |
+| **`S6`** | **大語言模型與代理人推理**<br>*(LLM Reasoning & Agentic AI)* | GPT-3 Few-shot (2020) → Chain-of-Thought (2022) → ReAct & Tool Use (2022) → **FSM Constrained Decoding (2023)** → Multi-Agent Systems / TradingAgents (2024–2027) | ⭐ **核心協同路徑** |
+| **`S7`** | **電腦視覺與多模態空間感知**<br>*(CV & 3D Perception)* | R-CNN / YOLO (2014–2016) → U-Net (2015) → NeRF (2020) → 3D Gaussian Splatting (2023) → Vision-Language-Action (2025–2027) | ❌ 非研究重心 |
+| **`S8`** | **可信 AI、不確定性與校準**<br>*(Trustworthy & Uncertainty-Aware AI)* | Brier Score (1950) → Platt Scaling (1999) → Deep Ensembles (2017) → Temperature Scaling / ECE (2017) → **Point-in-Time Anti-Leakage & Selective Abstention (2025–2027)** | ⭐ **核心協同路徑** |
+| **`S9`** | **強化學習與序列決策控制**<br>*(Reinforcement Learning)* | Q-Learning (1989) → DQN (2013) → PPO (2017) → RLHF (2022) → GRPO / Verifiable-Reward Reasoning RL (2024–2027) | ❌ 刻意不採純 RL 黑箱下單 |
+| **`S10`** | **結構化表格學習與整合樹**<br>*(Tabular / Gradient Boosting)* | Decision Trees / CART (1984) → Random Forest (2001) → GBDT (2001) → **XGBoost (2016)** / LightGBM (2017) → Calibrated Tabular Hybrid Pipelines (2024–2027) | ⭐ **核心數值基底** |
 
-## 1.2 Hybrid TPA-Agent 在五大 AI 成功路徑（`P1–P5`）中的核心座標
+---
 
-為避免盲目套用不適配的深度學習技術，本研究以**技術版圖圓內定位**與**排除判準**兩層次，精準錨定本專題之 AI 成功路徑：
+## 1.2 Top-Down 基礎知識回溯檢核（Foundational Prerequisite Trace）
 
-| AI 技術成功路徑 | 經典演進脈絡 | 是否為本專題核心路徑？ | 歸屬與取捨理由（對應 Hybrid TPA-Agent 問題本質） |
-| :--- | :--- | :---: | :--- |
-| **`P1` Network Architecture** | MLP → CNN/ResNet → ViT/KAN → **MoE / Hybrid Architecture** | ✅ **核心主路徑** | 本系統摒棄端到端黑箱，採「四層八模組解耦混合架構」（確定性空間引擎 ＋ XGBoost ＋ LLM CoT ＋ 程式化風控），並對接 **MoE + Constrained Decoding** 以兼顧延遲（`< 1.5s`）與一致率（`> 95%`）。 |
-| **`P2` Sequential Modeling** | RNN → LSTM/GRU → Transformer → **Selective SSM (Mamba-2)** | ✅ **核心主路徑** | 處理 `BTC/USDT`、`ETH/USDT` 之 `5m`/`15m` 高頻非平穩 OHLCV 時間序列；現行以確定性供需區萃取結構特徵，前沿對接 **Mamba-2** 作為線性 $\mathcal{O}(N)$ 高頻降噪對照編碼器。 |
-| **`P3` Optimization** | SGD → Momentum → Adam/AdamW → Second-Order / Muon | ❌ 非核心路徑 | 本專題聚焦金融決策可靠性、機率校準與風險約束，而非底層神經網路梯度最佳化演算法創新。 |
-| **`P4` Representation / SSL** | Word2Vec → BERT → SimCLR/MAE → Foundation Pre-training | ❌ 非核心路徑 | 不以大規模金融語料自監督預訓練或通用基礎模型表徵學習為目標，而是直接利用既有預訓練 LLM 執行受約束語意複核。 |
-| **`P5` Generative / Diffusion** | VAE → GAN → Diffusion / Flow Matching | ❌ 非核心路徑 | 本專題處理結構化盤面決策（`APPROVED` / `WAIT/NO_TRADE`）與確定性數值風控，不涉及影像、音訊或合成 K 線擴散生成。 |
+依循課堂示範方法（例如欲研究 2026 前沿的 Flow Matching 時，須先沿 `S5` 往回追溯至 2013 年的 VAE / Variational Autoencoder，檢驗基礎觀念是否扎實），本研究將 **Hybrid TPA-Agent** 所採用的四大關鍵技術逐一執行 **Top-Down 基礎回溯**：
 
-> **核心定位結論（圓內座標）**：Hybrid TPA-Agent 精準落點於 **`P1（Hybrid Architecture）` × `P2（Sequential Modeling）` × `Reliable Agentic AI`** 之三方交集區。
+1. **架構路線回溯（`S1` ＋ `S10`：為何採解耦混合架構 ＋ XGBoost ＋ Sparse MoE？）**
+   - `2026–2027 Hybrid Architecture & Sparse MoE` ⬅ 回溯至 `2024 Mixtral SMoE` ⬅ `2017 Transformer` ⬅ `2015 ResNet` ⬅ `1986 MLP`。
+   - 數值基底回溯：`2016 XGBoost`（二階泰勒展開與結構正則化）⬅ `2001 GBDT` ⬅ `1984 CART 決策樹`。
+   - **基礎知識確認**：理解不同歸納偏置（Inductive Bias）之互補——決策樹極擅長表格特徵非線性切分但缺空間座標感知；MoE 透過稀疏路由壓低推理延遲但仍具生成隨機性；因此唯有系統層級解耦混合，才能兼顧 100% 精確數值風控與語意推理。
+2. **序列路線回溯（`S2`：為何現階段用確定性視窗 ＋ 未來對接 Mamba-2？）**
+   - `2026–2027 Selective / Hybrid SSM` ⬅ `2024 Mamba-2 (SSD)` ⬅ `2023 Mamba` ⬅ `2021 S4` ⬅ `2017 Transformer (O(N²))` ⬅ `2014 Attention / GRU` ⬅ `1997 LSTM` ⬅ `1990 RNN`。
+   - **基礎知識確認**：理解 RNN 梯度消失 → LSTM 閘控記憶 → Transformer 全局注意力卻受困於 $\mathcal{O}(N^2)$ 與高頻雜訊過擬合 → Mamba-2 以狀態空間對偶達成線性 $\mathcal{O}(N)$ 且可「動態遺忘盤整雜訊、記住關鍵轉折」的演進邏輯。
+3. **推理路線回溯（`S6`：為何導入 `temp=0` ＋ FSM 約束解碼而非純 Prompt？）**
+   - `2026 Reliable Agentic AI` ⬅ `2024 TradingAgents (ACM 2026 揭露 9.0–9.4pp 變異)` ⬅ `2023 Outlines FSM Constrained Decoding` ⬅ `2022 Chain-of-Thought (CoT)` ⬅ `2020 Few-Shot Prompting`。
+   - **基礎知識確認**：理解自由文字 Prompt 無法保證 API 層語法合規與數值穩定，必須透過詞彙表索引與有限狀態機 Logit Masking（約束解碼）搭配唯讀數值隔離，方能壓低變異並守住 `< 1.5s` 延遲預算。
+4. **可靠性與不確定性回溯（`S8`：銜接本專題 DIC6 Part 3）**
+   - `2026 PIT 防洩漏 + WAIT/NO_TRADE 拒答機制` ⬅ `2017 Deep Ensembles (Lakshminarayanan) & ECE (Guo)` ⬅ `1999 Platt Scaling` ⬅ `1950 Brier Score`。
+   - **基礎知識確認**：區分不可縮減的隨機不確定性（Aleatoric）與可藉由領域知識/壓測揭露的認知不確定性（Epistemic），並確認未校準機率直接代入期望值公式將導致嚴重風控失真。
 
-## 1.3 指向 2026–2027 前沿的三大延伸突破（圓外箭頭）
+---
 
-立基於上述圓內定位，本專題規劃三條直指 2026–2027 技術前沿的演進箭頭：
+## 1.3 非主流／小眾技術避坑檢核（Mainstream vs. Niche Audit）
 
-1. **箭頭一｜抗隨機性與低延遲（對接 `P1` 前沿）**：針對 Koviazin et al.（2026）指出純 LLM 代理人跨次執行變異過大（9.0–9.4 pp）之致命痛點，導入 **Sparse MoE 輕量推理模型**（Jiang et al., 2024）搭配 **`temperature = 0.0` 與有限狀態機（FSM）JSON Schema 約束解碼（Constrained Decoding）**（Willard & Louf, 2023），確保語意推理延遲鎖定於 `800–1200 ms`（全管線 `< 1.5 s`），同時將重複執行決策一致率推向 **`> 95%`** 且維持 **0% 數值幻覺**。
-2. **箭頭二｜高頻時序降噪升級（對接 `P2` 前沿）**：針對 `5m`/`15m` 加密貨幣 K 線充斥微觀盤整雜訊之特性，於 Layer 2 預留擴充介面，引入 **Selective SSM / Hybrid SSM（如 Mamba-2）**（Dao & Gu, 2024）作為進階深度時序特徵編碼器對照組，利用其輸入依賴的選擇性狀態更新機制（「記住關鍵供需轉折、遺忘無效震盪雜訊」）與線性複雜度 $\mathcal{O}(N)$，以可否證實驗檢驗純深度時序模型能否超越「確定性供需區 ＋ 校準 XGBoost」。
-3. **箭頭三｜抗洩漏與風控可靠性（對接 2026 金融 AI 評估前沿）**：借鏡 FinForesight（2026）之資訊洩漏實證與 SEBI（2026）87.7% 散戶虧損警訊，全面導入 **Point-in-Time（`bar.close_time <= t`）時點隔離回測**、**2025 年 10 月 190 億美元加密貨幣強制清算極端壓力測試**，以及 **`WAIT/NO_TRADE` 拒答機制反事實機會成本量化**，將評估典範從「追求單次高報酬」升級為「驗證決策可靠性與失效邊界」。
+針對老師特別提醒的檢查點——**「確認專題沒有誤選不在十大成功路線中的冷門小眾技術，避免走進不會成功的死胡同」**——本團隊對系統所有元件進行逐一檢核：
+
+| 本專題採用元件 | 對應十大成功路線 | 是否屬主流成功路線？ | 選型理由與避坑說明 |
+| :--- | :---: | :---: | :--- |
+| **XGBoost 條件勝率分類器** | `S10` 結構化表格學習 | ✅ 主流標準 | 表格特徵預測業界與學界公認標竿，低延遲（`< 5 ms`）且可完全重現。 |
+| **Platt / Isotonic 機率校準 + Brier/ECE** | `S8` 可信與不確定性 AI | ✅ 主流標準 | 解決 ML 過度自信的核心標準方法，為正期望值風控奠定統計效度。 |
+| **Sparse MoE + CoT + FSM 約束解碼** | `S1` + `S6` 混合架構／代理人 | ✅ 2026 主流前沿 | 解決純 LLM 延遲與隨機變異（9.0–9.4 pp）之最新主流工程解。 |
+| **Selective SSM (Mamba-2) 對照插槽** | `S2` 序列建模前沿 | ✅ 2026 主流前沿 | ICML 2024 里程碑架構，直接突破 Transformer 在高頻時序的 $\mathcal{O}(N^2)$ 瓶頸。 |
+| **Deterministic S&D Zone + HVN 引擎** | `S1` Hybrid Architecture 歸納偏置層 | ✅ 主流混合範式 | 屬領域確定性幾何演算法（非冷門黑箱模型），專門為 AI 提供 100% 可重現之空間座標與防幻覺邊界。 |
+| **為何刻意排除純 RL (`S9`) 端到端下單？** | `S9` 強化學習（排除） | ⚠️ 本場景高風險 | 金融 5m/15m 市場極度非平穩且獎勵稀疏，純 RL 代理人在 OOD 暴跌（如 2025-10 清算事件）極易過擬合且缺乏人類可稽核之價格行為證據鏈，故改採可否證之解耦混合架構＋HITL 人工覆核。 |
+
+---
+
+## 1.4 金融交易 AI 應用匯流（2026 實證轉折點）
+
+上述技術脈絡匯流至量化交易領域，歷經四代典範轉移：「第一代：規則型技術指標（滯後、無空間結構）」→「第二代：純 ML 表格模型（如 XGBoost，缺空間座標與情境）」→「第三代：純 LLM 多代理人（如 TradingAgents，具推理能力但受隨機性與幻覺困擾）」→「**第四代（2026 轉折點）：可重現、有時點控制（PIT）、數值與語意解耦之可靠混合架構**」。2026 年兩項實證——ACM ICAIF '26 揭露純 LLM 累積報酬標準差達 **9.0–9.4 個百分點**（Koviazin et al., 2026），以及 FinForesight（2026）揭露 **25/27 組**歷史比較存在資訊洩漏（PIT 控制後差距縮減 **76%**）——徹底驗證了單純疊加 LLM 無法保證金融決策可靠性。
+
+---
+
+## 1.5 Hybrid TPA-Agent 圓內座標與指向 2026–2027 前沿之三大箭頭
+
+* **圓內核心座標**：精準落點於 **`S1（`P1` Hybrid Architecture）` × `S2（`P2` Sequential Modeling）` × `S6/S8/S10（Reliable Agentic & Calibrated Tabular AI）`** 之交集區；明確區隔於底層最佳化器（`S3`/`P3`）、大規模自監督預訓練（`S4`/`P4`）、影像/擴散生成（`S5`/`P5`）、3D 視覺（`S7`）與純黑箱 RL（`S9`）。
+* **指向 2026–2027 前沿的三大延伸突破（圓外箭頭）**：
+  1. **箭頭一｜抗隨機性與低延遲（對接 `S1`/`S6` 前沿）**：導入 **Sparse MoE 輕量推理模型**（Jiang et al., 2024）搭配 **`temperature = 0.0` ＋ FSM JSON Schema 約束解碼**（Willard & Louf, 2023），守住 LLM `800–1200 ms` 延遲預算（全管線 `< 1.5 s`），並將重複執行決策一致率推向 **`> 95%`**、數值違規降至 **`0%`**。
+  2. **箭頭二｜高頻時序降噪升級（對接 `S2` 前沿）**：於 Layer 2 預留擴充介面，引入 **Selective SSM / Hybrid SSM（Mamba-2）**（Dao & Gu, 2024）作為進階時序特徵編碼器對照組，利用其「記住關鍵供需區轉折、遺忘盤整雜訊」與線性 $\mathcal{O}(N)$ 特性，實證檢驗深度序列模型是否能超越「確定性供需區 ＋ 校準 XGBoost」。
+  3. **箭頭三｜抗洩漏與風控可靠性（對接 `S8` 2026 評估前沿）**：借鏡 FinForesight（2026）與 SEBI（2026），導入 **Point-in-Time（`bar.close_time <= t`）時點控制回測**、**2025 年 10 月 190 億美元加密貨幣強制清算壓力測試**，以及 **`WAIT/NO_TRADE` 反事實機會成本量化（LAR / NAV）**，將評估重心從「追求單次高報酬」升級為「驗證決策可靠性與適用邊界」。
 
 ```mermaid
 flowchart LR
-    subgraph Inner["圓內核心座標 (1986–2025 技術累積)"]
-        P1["P1 Network Architecture<br/>(MLP→ResNet→Hybrid)"]
-        P2["P2 Sequential Modeling<br/>(RNN→LSTM→Transformer)"]
-        RAA["Reliable Agentic AI<br/>(確定性空間 + 校準 ML + 程式風控)"]
-        CORE["<b>Hybrid TPA-Agent</b><br/>P1 × P2 × Reliable Agentic AI"]
-        P1 --> CORE
-        P2 --> CORE
-        RAA --> CORE
+    subgraph Inner["圓內核心座標 (Top 10 Success Paths 精準定位)"]
+        S1["S1 (P1) Network Architecture<br/>MLP→ResNet→Hybrid / MoE"]
+        S2["S2 (P2) Sequential Modeling<br/>RNN→LSTM→Transformer→SSM"]
+        S6810["S6/S8/S10 協同路徑<br/>CoT + 校準 XGBoost + PIT/不確定性"]
+        CORE["<b>Hybrid TPA-Agent</b><br/>解耦式四層八模組混合架構"]
+        S1 --> CORE
+        S2 --> CORE
+        S6810 --> CORE
     end
 
-    subgraph Frontier["圓外延伸箭頭 (2026–2027 前沿突破)"]
-        F1["箭頭 1 (對接 P1)<br/>MoE + Temp=0 + JSON 約束解碼<br/>一致率 >95% / 延遲 <1.5s"]
-        F2["箭頭 2 (對接 P2)<br/>Selective SSM / Mamba-2<br/>O(N) 高頻降噪對照組"]
-        F3["箭頭 3 (對接金融評估前沿)<br/>PIT 時點隔離 + 2025-10 清算壓測<br/>+ WAIT/NO_TRADE 機會成本量化"]
+    subgraph Frontier["圓外延伸箭頭 (指向 2026–2027 前沿突破)"]
+        F1["箭頭 1 (對接 S1/S6)<br/>Sparse MoE + Temp=0 + FSM 約束解碼<br/>一致率 >95% / 延遲 <1.5s / 幻覺 0%"]
+        F2["箭頭 2 (對接 S2)<br/>Selective SSM / Mamba-2<br/>線性 O(N) 高頻時序降噪對照組"]
+        F3["箭頭 3 (對接 S8 評估前沿)<br/>PIT 時點控制 + 2025-10 清算壓測<br/>+ WAIT/NO_TRADE 機會成本量化"]
     end
 
     CORE ==> F1
@@ -80,200 +116,102 @@ flowchart LR
 
 # 第二章、潛在採用技術選型與文獻綜述總表（Potential Techniques & Article Summary Table）
 
-## 2.1 本專題潛在採用技術盤點與評估
+## 2.1 本專題潛在採用技術盤點與 Module 4.2 前端選型
 
-下表統整 Hybrid TPA-Agent 於各系統層級之**現行核心採用技術**與**2026–2027 潛在升級技術**：
-
-| 系統層級與模組 | 現行基準技術（Core Stack） | 潛在升級 / 對照技術（Potential Techniques） | 採用動機與評估指標 |
+| 系統層級與模組 | 現行基準技術（Core Stack） | 潛在升級 / 對照技術（2026–2027 前沿） | 採用動機與評估指標 |
 | :--- | :--- | :--- | :--- |
-| **Layer 1.2** 資料與時點守門 | WebSocket/REST OHLCV + PIT Guard (`close_time <= t`) | 時序特徵快取與雜湊鎖定前瞻日誌（SHA-256 Snapshot） | 杜絕未來資訊洩漏（FinForesight, 2026），目標 PIT 洩漏 = `0 筆` |
-| **Layer 2.1** 空間結構引擎 | $\mathcal{O}(N)$ 雙指針極值 + $\mathcal{O}(N \log B)$ Volume Profile HVN + S/R Flip 狀態機 | 動態流動性權重衰減與多週期（`5m`/`15m`/`1h`）供需共振 | 位元級決定性重現，耗時 `< 15 ms` |
-| **Layer 2.2** 勝率與時序引擎 | 校準後 **XGBoost**（Platt / Isotonic Calibration） | **Selective SSM / Mamba-2**（Dao & Gu, 2024）作為進階時序特徵編碼器對照組 | ROC-AUC、**Brier Score** 機率校準度、推論 `< 5 ms`；檢驗深度時序模型能否超越表格樹模型 |
-| **Layer 3.2** 語意推理代理人 | LLM CoT（`temp=0.0`，唯讀 JSON 證據鏈）+ Price Action 規則庫 | **Sparse MoE**（如 Mixtral / 輕量 MoE）＋ **FSM Constrained Decoding**（Outlines, Willard & Louf, 2023） | 將 LLM 延遲壓於 `800–1200 ms`，重複執行一致率 **`> 95%`**，JSON 語法錯誤率 **`0%`** |
-| **Layer 4.1** 風控決策引擎 | ATR 動態 SL/TP、`RR >= 2.0`、正期望值 $E > 0$、`WAIT/NO_TRADE` 閘道與三級降級 | `WAIT/NO_TRADE` 反事實機會成本追蹤與極端波動熔斷 | 扣除 0.04% Taker 手續費與滑點後 MDD **`≤ 12%`**，數值違規 **`0%`** |
-| **Layer 4.2** 人工覆核前端 | JSON / Markdown 決策卡（HITL Confirmation） | **方案 A（首選）**：Next.js + TS + TradingView Lightweight Charts + Tailwind CSS<br>**方案 B（快速原型）**：Streamlit + `streamlit-lightweight-charts` / Plotly | 交易員須於 `1.5 s` 內核對即時 K 線、供需區色塊、SL/TP 線、XGBoost $W$ 與 LLM CoT 證據鏈 |
+| **Layer 1.2** 資料與時點守門 | WebSocket/REST OHLCV + PIT Guard (`close_time <= t`) | SHA-256 雜湊鎖定前瞻快照日誌 | 杜絕未來資訊洩漏（FinForesight, 2026），目標 PIT 洩漏 = `0 筆` |
+| **Layer 2.1** 空間結構引擎 | $\mathcal{O}(N)$ 雙指針極值 + $\mathcal{O}(N \log B)$ Volume Profile HVN + S/R Flip | 動態流動性權重與多週期供需共振 | 位元級決定性重現，耗時 `< 15 ms` |
+| **Layer 2.2** 勝率與時序引擎 | 校準後 **XGBoost**（Platt / Isotonic Calibration） | **Selective SSM / Mamba-2**（Dao & Gu, 2024）高頻降噪對照編碼器 | ROC-AUC、**Brier Score & ECE**、推論 `< 5 ms` |
+| **Layer 3.2** 語意推理代理人 | LLM CoT（`temp=0.0`，唯讀 JSON）+ Price Action 規則庫 | **Sparse MoE**（Mixtral）＋ **FSM Constrained Decoding**（Outlines） | LLM 延遲 `800–1200 ms`，重複執行一致率 **`> 95%`**，語法錯率 **`0%`** |
+| **Layer 4.1** 風控決策引擎 | ATR 動態 SL/TP、`RR >= 2.0`、含成本 $E^{\text{net}} > 0$、`WAIT/NO_TRADE` 三級降級 | 反事實避損率（LAR）與淨拒答價值（NAV）追蹤 | 扣除 0.04% Taker 手續費與滑點後 MDD **`≤ 12%`**，數值違規 **`0%`** |
+| **Layer 4.2** 人工覆核前端 | JSON / Markdown 決策卡（HITL Confirmation） | **方案 A（首選）**：Next.js + TS + TradingView Lightweight Charts + Tailwind<br>**方案 B（快速原型）**：Streamlit + `streamlit-lightweight-charts` / Plotly | 交易員須於 `1.5 s` 內核對即時 K 線、供需區色塊、SL/TP、勝率與 CoT 證據鏈 |
 
-### Module 4.2 人工覆核前端介面（HITL UI）兩方案深度選型建議
-
-由於 Hybrid TPA-Agent 明確定位為 **Human-in-the-Loop（人機協同）** 而非全自動黑箱下單，前端必須清楚呈現「可稽核證據鏈」供交易員核准或維持 `WAIT/NO_TRADE`。建議依實作時程與團隊技術棧擇一採用：
+### Module 4.2 人工覆核前端介面（HITL UI）兩方案對比
 
 | 方案定位 | 推薦前端技術棧 | 核心優勢（對應本專題需求） | 適用情境 |
 | :--- | :--- | :--- | :--- |
-| **方案 A：首選**<br>*(實戰與作品集級)* | **Next.js (React) + TypeScript + TradingView Lightweight Charts + Tailwind CSS** | 1. Canvas 硬體加速渲染 60fps 零卡頓，原生支援 K 線與成交量。<br>2. 可透過 Series Primitives 精準疊加「未回測供需區矩形色塊」與「Entry / SL / TP 水平價位線」。<br>3. 支援 WebSocket / SSE 同步串流即時報價與 Layer 3.2 LLM CoT 推理文字，並寫入不可竄改人工覆核日誌。 | 追求專業交易終端質感、完整即時串流與可追溯人工覆核紀錄 |
-| **方案 B：快速原型**<br>*(課堂專題級)* | **Streamlit (Python) + `streamlit-lightweight-charts` / Plotly** | 1. 與後端（Python 供需區引擎、XGBoost、風控引擎）100% 同語言零介面序列化成本。<br>2. 內建側邊欄滑桿，可於口頭報告現場即時展示 $W_{\min}$、$RR_{\min}$、$k_{\text{ATR}}$ 敏感度分析與消融實驗對比表。 | 開發時程緊迫（1–2 週內交件）、全組開發主力集中於 Python 生態 |
+| **方案 A：首選**<br>*(實戰與作品集級)* | **Next.js (React) + TypeScript + TradingView Lightweight Charts + Tailwind CSS** | Canvas 60fps 零卡頓；原生支援 K 線與成交量，可精準疊加「供需區矩形」與「SL/TP 水平線」；支援 WebSocket/SSE 同步串流即時報價與 LLM CoT 推理文字，並寫入不可竄改覆核日誌。 | 追求專業交易終端質感、即時串流與完整人工覆核日誌 |
+| **方案 B：快速原型**<br>*(課堂專題級)* | **Streamlit (Python) + `streamlit-lightweight-charts` / Plotly** | 與後端 Python（供需區引擎、XGBoost、LLM 風控）100% 同語言無縫銜接；內建滑桿可直接展示 $W_{\text{th}}$、$RR_{\text{th}}$、$k_{\text{ATR}}$ 敏感度分析與消融對比表。 | 開發時間緊迫（1–2 週交件）、全組以 Python 為主力 |
 
 ---
 
 ## 2.2 DIC6 Summary Table：技術脈絡與本專題落點總覽（`T1–T5`）
 
-| 編號 | 技術維度 (Path) | 歷史技術脈絡 (1986–2025) | 本專題核心定位 (Hybrid TPA-Agent) | 2026–2027 前沿對接方向 |
+| 編號 | 技術維度 (Success Path) | 歷史技術脈絡 (1986–2025) | 本專題核心定位 (Hybrid TPA-Agent) | 2026–2027 前沿對接方向 |
 | :---: | :--- | :--- | :--- | :--- |
-| **T1** | **系統架構**<br>*(對應 `P1` Hybrid Architecture)* | 單一規則指標 (1990s) → 純 ML 黑箱 (2010s) → 純 LLM 多代理人 (2024) | **四層八模組解耦混合架構**：確定性空間 ＋ XGBoost ＋ LLM ＋ 程式風控，將整合轉化為可否證假說 | **Hybrid Architecture + Sparse MoE + Constrained Decoding**（鎖定決策一致率 `> 95%`、延遲 `< 1.5s`） |
-| **T2** | **金融序列建模**<br>*(對應 `P2` Sequential Modeling)* | ARIMA / GARCH → RNN / LSTM → Temporal Transformer ($\mathcal{O}(N^2)$) | `5m`/`15m` 非平穩 OHLCV 時序特徵處理，作為 Layer 2 空間結構與條件勝率輸入基礎 | **Selective SSM / Hybrid SSM（Mamba-2）** 作為高頻降噪與長序列 $\mathcal{O}(N)$ 對照編碼器 |
-| **T3** | **表格機率與空間結構** | Pivot Points / ZigZag → KDE 靜態線 → GBDT / XGBoost (2016) | **Layer 2 勝率與空間引擎**：雙指針 ＋ Volume Profile (HVN) 客觀化供需區，搭配 **Brier Score** 檢驗機率校準 | 動態供需區操作化規則與時序校準機率模型 |
-| **T4** | **可重現代理人推理** | Zero-shot Prompting → Chain-of-Thought (2022) → TradingAgents (2024) | **Layer 3 情境判讀**：結合價格行為知識庫進行結構化 CoT 推理，徹底隔離浮點數值計算 | 回應 ACM 2026 重現性與 FinForesight 洩漏議題，導入 **Point-in-Time 時點控制**與重複執行分布驗證 |
-| **T5** | **風控約束與互動前端** | 固定點數停損 → 靜態回測指標 → 全自動黑箱下單 | **Layer 4 風控與介面**：程式化動態 SL/TP、`WAIT/NO_TRADE` 拒答機制與 HITL 人工覆核 | 2025-10 極端清算事件壓力測試、拒答機會成本量化，並以 **Lightweight Charts** 呈現可追溯證據鏈 |
+| **T1** | **系統架構**<br>*(對應 `S1`/`P1` Hybrid Architecture)* | 單一規則指標 (1990s) → 純 ML 黑箱 (2010s) → 純 LLM 多代理人 (2024) | **四層八模組解耦混合架構**：確定性空間 ＋ XGBoost ＋ LLM ＋ 程式風控，將整合轉化為可否證假說 | **Hybrid Architecture + Sparse MoE + FSM Constrained Decoding**（一致率 `> 95%`、延遲 `< 1.5s`） |
+| **T2** | **金融序列建模**<br>*(對應 `S2`/`P2` Sequential Modeling)* | ARIMA / GARCH → RNN / LSTM → Temporal Transformer ($\mathcal{O}(N^2)$) | `5m`/`15m` 非平穩 OHLCV 時序特徵處理，作為 Layer 2 空間與勝率輸入基礎 | **Selective SSM / Hybrid SSM（Mamba-2）** 作為高頻降噪與長序列 $\mathcal{O}(N)$ 對照編碼器 |
+| **T3** | **表格機率與空間結構**<br>*(對應 `S10` & `S8`)* | Pivot Points / ZigZag → KDE 靜態線 → GBDT / XGBoost (2016) | **Layer 2 勝率與空間引擎**：雙指針 ＋ Volume Profile (HVN) 客觀化供需區，搭配 **Brier Score & ECE** 檢驗校準 | 動態供需區操作化規則與含摩擦成本淨期望值 $E^{\text{net}}_t$ |
+| **T4** | **可重現代理人推理**<br>*(對應 `S6` & `S8`)* | Zero-shot → CoT (2022) → TradingAgents (2024) | **Layer 3 情境判讀**：結合價格行為知識庫進行結構化 CoT 推理，徹底隔離數值計算 | 回應 ACM 2026 重現性與 FinForesight 洩漏議題，導入 **PIT 時點控制**與跨輪一致率（CR）驗證 |
+| **T5** | **風控約束與互動前端**<br>*(對應 `S8` 實戰落地)* | 固定點數停損 → 靜態回測指標 → 全自動黑箱下單 | **Layer 4 風控與介面**：程式化動態 SL/TP、`WAIT/NO_TRADE` 拒答機制、三級降級與 HITL 人工覆核 | 2025-10 極端清算事件壓測、反事實機會成本量化（LAR/NAV），以 **Lightweight Charts** 呈現證據鏈 |
 
 ---
 
-## 2.3 Expanded Article Summary Table（DIC6 完整文獻綜述總表）
+## 2.3 Expanded Article Summary Table（14 篇經核實核心文獻綜述總表）
 
-> 本表彙整 **12 篇經核實之核心文獻**，涵蓋深度學習演進路徑（`P1`/`P2`）、2026 前沿可靠代理人方法，以及金融市場微觀結構與實證監管資料，作為本專題技術選型與實驗對照之學術依據（所有文獻均經查核，未虛構任何 DOI 或未執行之數據）。
+> 本表與 **DIC6 第二部分**（[`DIC6_Part2_Report.md`](./DIC6_Part2_Report.md)）及 **第三部分**（[`DIC6_Part3_Uncertainty_and_Reliability.md`](./DIC6_Part3_Uncertainty_and_Reliability.md)）完全對齊，涵蓋 AI 技術演進（`S1/S2/S6/S8/S10`）與金融領域實證。
 
-| Ref. | Year | Path / Category | Research Problem | AI / Technical Method | Domain / Evaluation Context | Key Findings | Limitations & Relevance to Hybrid TPA-Agent |
-| :---: | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| **[1] Chen & Guestrin** | 2016 | `P1` / Tabular ML | 大規模稀疏表格特徵之高效非線性分類與回歸 | **XGBoost**（二階近似梯度提升樹） | 公開大規模基準資料集（Higgs, Allstate 等） | 兼顧高預測精度與極低推論延遲（$\mathcal{O}(T \times D)$），適合結構化特徵 | 本身缺乏空間座標與語意脈絡；本系統用於 **Module 2.2** 並強制搭配 Platt/Isotonic 機率校準（Brier Score）。 |
-| **[2] arXiv:2407.11786** | 2024 | `P1` / Financial ML | 加密貨幣短期價格走勢與波動預測 | **XGBoost Regressor** + 技術指標 | 歷史加密貨幣價格時間序列（EMA, MACD, RSI） | 梯度提升樹能捕捉技術指標與加密貨幣短期報酬之非線性關聯 | 缺乏不連續供需空間表徵、交易摩擦模型與不交易機制；作為本專題 **Baseline 2 (`Pure XGBoost`)** 參考。 |
-| **[3] Vaswani et al.** | 2017 | `P2` / Sequential | 序列轉換任務之長距離依賴建模與平行訓練瓶頸 | **Transformer**（Multi-Head Self-Attention） | 機器翻譯與通用序列建模基準 | 捨棄遞迴結構、以全局注意力解決長距離依賴，奠定現代序列與 LLM 基礎 | 注意力複雜度為 $\mathcal{O}(N^2)$ 且易受高頻雜訊干擾，推動本專題在 `P2` 前沿轉向檢驗線性 SSM。 |
-| **[4] Dao & Gu (Mamba-2)** | 2024 | `P2` / Frontier SSM | 序列模型如何同時具備線性計算複雜度與硬體矩陣運算效率 | **Structured State Space Duality (SSD) / Mamba-2** | 長序列語言與時序建模（ICML 2024） | 證明結構化 SSM 與線性注意力對偶性，推理速度較初代 Mamba 快 **2–8×** 並維持 $\mathcal{O}(N)$ 複雜度 | 尚需在加密貨幣 `5m`/`15m` 高雜訊盤面檢驗實戰增益；列為本專題 **Layer 2 `P2` 前沿對照編碼器**。 |
-| **[5] Jiang et al. (Mixtral)** | 2024 | `P1` / Frontier MoE | 如何在不犧牲推理能力下大幅降低大型語言模型推論延遲 | **Sparse Mixture-of-Experts (SMoE)**（8 專家 Top-2 路由） | 通用推理、程式碼與多語言基準（Mixtral 8x7B） | 47B 總參數僅啟用 **13B 活躍參數**，推理品質比肩更大型稠密模型同時顯著降延遲 | 仍需搭配溫度控制與約束解碼防止金融輸出變異；支撐本專題 **Module 3.2 低延遲（`<1.2s`）MoE 選型**。 |
-| **[6] Wei et al.** | 2022 | `P1` / Agentic Reasoning | 如何引導大型語言模型執行多步驟複雜邏輯推理 | **Chain-of-Thought (CoT) Prompting** | 算術、常識與符號推理基準（NeurIPS 2022） | 透過中間推理步驟顯著提升多步邏輯判讀表現與可解釋性 | 自由文本 CoT 易發生數值幻覺與格式漂移；本系統將 CoT 限定於唯讀 JSON 價格行為證據鏈驗證。 |
-| **[7] Willard & Louf (Outlines)** | 2023 | `P1` / Frontier Decoding | 克服純 Prompt 無法保證 LLM 輸出嚴格符合 JSON Schema 的脆性 | **FSM-Based Constrained Decoding**（詞彙表索引 ＋ Logit Masking） | 結構化 API、JSON 與正則文法生成任務 | 以有限狀態機預編譯詞彙遮罩，實現 **100% 語法合規**且幾乎零額外推論延遲 | 僅約束語法結構、不保證金融邏輯正確性；本系統結合規則庫與確定性風控作為下游硬守門。 |
-| **[8] Koviazin et al. (ACM ICAIF)** | 2026 | Eval / Reproducibility | 評估 LLM 多代理人交易框架（TradingAgents）跨次執行之重現性 | Multi-Agent LLM（GPT-4o, Qwen3）角色辯論 | 股票歷史行情與新聞文本（三個月回測） | `temperature=1` 下三個月累積報酬標準差達 **9.0–9.4 個百分點**；部分推理模型忽略溫度設定 | 揭示純 LLM 直接產出交易數值的高隨機性風險；直接催生本系統 **`temp=0`、數值解耦與一致率 `>95%` (`RQ3`)** 設計。 |
-| **[9] FinForesight Authors** | 2026 | Eval / Anti-Leakage | 量化金融預測 LLM 之歷史記憶與無約束檢索資訊洩漏 | LLM + RAG / Deep Research + **Point-in-Time (PIT)** 過濾 | 美股、A 股、港股 **27 組**時間比較、**22 種**模型 | **25/27 組**歷史題目因記憶洩漏分數虛高；加入嚴格 PIT 與洩漏過濾後落差縮減 **76%** | 聚焦中長週期基本面預測，未涵蓋高頻 K 線幾何；本系統將其 PIT 準則內化為 **Module 1.2 `close_time <= t`** 鐵律。 |
-| **[10] Almeida & Gonçalves** | 2023/2024 | Domain / Microstructure | 系統性統整加密貨幣市場微觀結構與交易成本摩擦 | 計量微觀結構系統性綜述（涵蓋 **138 篇**研究） | 全球加密貨幣現貨與衍生品交易所文獻庫 | 揭露高頻非平穩性、買賣價差與手續費滑點對日內淨報酬的決定性侵蝕 | 屬文獻綜述、未提出混合代理人原型；支撐本系統捨棄 `1m` 高雜訊週期並統一扣除 **0.04% Taker 費率 ＋ 滑點**。 |
-| **[11] Brooks** | 2012 | Domain / Price Action | 裸 K 價格行為與機構供需失衡結構判讀 | 專家經驗規則體系（非 AI 實作） | 跨金融市場歷史 K 線實戰案例 | 系統化定義 Pinbar 被動吸收、S/R Flip、Liquidity Sweep 與次級結構反轉（ChoCh） | 高度依賴主觀經驗、缺乏程式規格與統計驗證；本系統於 **Module 2.1 與 3.1** 將其客觀化與規格化。 |
-| **[12] SEBI (DEPA)** | 2026 | Domain / Risk Behavior | 統計大規模個人衍生品交易者之行為模式與長期損益分布 | 官方監管大數據實證統計 | 印度 FY25–FY26 股票衍生品市場 **786 萬**個人帳戶 | FY26 達 **87.7%** 個人交易者淨虧損；連續五年交易僅 **0.5%** 年年獲利；連虧兩年者續虧達 **90–92%** | 樣本為印度股票衍生品，外推至加密貨幣比例須重新驗證；直接催生本系統 **`WAIT/NO_TRADE` 強制不交易機制 (`RQ4`)**。 |
-
----
-
-# 第三章、可直接納入期末專題之論文章節增修稿（Part of Intro / Related Work / Proposed Scheme）
-
-> 本章提供已對齊本專案 [`docs/introduction.md`](./introduction.md)、[`docs/related-work.md`](./related-work.md) 與 [`DESIGN.md`](../DESIGN.md) 之**可直接貼入期末專題論文／提案**的三大核心章節增修內容，完整融合 DIC6 的深度學習演進脈絡（`P1`/`P2`）、2026 前沿對接與 Module 4.2 前端選型。
+| Ref. | Year | Path | Research Problem | AI / Technical Method | Domain / Benchmark Context | Key Findings | Limitations & Relevance to Hybrid TPA-Agent |
+| :---: | :---: | :---: | :--- | :--- | :--- | :--- | :--- |
+| **[1] Chen & Guestrin** | 2016 | `S10` | 大規模稀疏表格特徵之高效非線性建模 | **XGBoost**（二階近似梯度提升樹） | 公開大規模表格基準（KDD '16） | 兼顧高預測精度與低推論延遲（$\mathcal{O}(T \times D)$） | 缺空間座標與語意脈絡；用於 **Module 2.2** 並強制 Platt/Isotonic 校準。 |
+| **[2] arXiv:2407.11786** | 2024 | `S10` | 加密貨幣短期價格走勢與波動預測 | **XGBoost Regressor** + 技術指標 | 歷史加密貨幣價格時間序列 | 梯度提升樹能捕捉指標與價格變動之非線性關係 | 缺乏供需空間表徵與不交易閘道；作為 **Baseline 2 (`Pure XGBoost`)** 參考。 |
+| **[3] Vaswani et al.** | 2017 | `S2` | 序列建模長距離依賴與平行計算瓶頸 | **Transformer**（Multi-Head Attention） | 序列轉換基準（NeurIPS '17） | 全局注意力突破遞迴瓶頸，奠定現代 LLM 與序列基礎 | 複雜度 $\mathcal{O}(N^2)$ 且易對高頻雜訊過擬合，推動 `S2` 轉向線性 SSM。 |
+| **[4] Dao & Gu (Mamba-2)** | 2024 | `S2` | 序列模型如何同時具備線性 $\mathcal{O}(N)$ 與硬體矩陣效率 | **Mamba-2 / Structured State Space Duality** | 長序列語言與時序建模（ICML '24） | 推理速度較初代 Mamba 快 **2–8×** 且維持線性 $\mathcal{O}(N)$ | 尚待加密高頻實測驗證；列為 **Layer 2 `S2` 前沿高頻降噪對照組**。 |
+| **[5] Jiang et al. (Mixtral)** | 2024 | `S1` | 不犧牲推理品質前提下壓低 LLM 推論延遲 | **Sparse MoE**（8 專家 Top-2 路由） | 通用推理與程式基準（Mixtral 8x7B） | 47B 總參數僅啟用 **13B 活躍參數**，顯著降低延遲 | 仍須配合低溫與約束解碼；支撐 **Module 3.2 低延遲（`<1.2s`）MoE 選型**。 |
+| **[6] Wei et al.** | 2022 | `S6` | 引導 LLM 執行多步驟複雜邏輯推理 | **Chain-of-Thought (CoT) Prompting** | 算術與符號推理基準（NeurIPS '22） | 透過中間推理步驟顯著提升邏輯判讀與可解釋性 | 自由文本 CoT 易數值幻覺；本系統限定於唯讀 JSON 價格行為審查。 |
+| **[7] Willard & Louf (Outlines)** | 2023 | `S6` | 克服純 Prompt 無法保證 JSON Schema 合規之脆性 | **FSM-Based Constrained Decoding** | 結構化 JSON 與文法生成任務 | 預編譯詞彙遮罩實現 **100% 語法合規**且幾乎零延遲 | 僅保證語法合規；須搭配知識庫與確定性風控作為下游硬守門。 |
+| **[8] Lakshminarayanan et al.** | 2017 | `S8` | 深度學習模型之預測不確定性估計與校準 | **Deep Ensembles** + Proper Scoring Rules | 分類與回歸不確定性基準（NeurIPS '17） | 建立非貝葉斯不確定性估計與 **Brier Score** 評核典範 | 奠定本專題 **Part 3 隨機/認知不確定性拆解與校準稽核**理論根基。 |
+| **[9] Guo et al.** | 2017 | `S8` | 現代高容量模型之過度自信（Miscalibration）診斷 | **Temperature Scaling & ECE** | 深度網路校準基準（ICML '17） | 揭露高準確率不等於良好校準，確立 **ECE** 評量標準 | 支撐本專題於期望值計算前同步以 **BS + ECE** 檢驗 $W_t$ 校準品質。 |
+| **[10] Xiao et al. (TradingAgents)** | 2024 | `S6` | 多角色 LLM 代理人協同金融交易決策 | **Multi-Agent LLM Framework + RAG** | 金融新聞、技術面與風控角色辯論 | 開創多角色生成式 AI 交易協作範式 | 缺乏確定性浮點數與空間感知；作為 **Baseline 3（純 LLM）**對照基準。 |
+| **[11] Koviazin et al. (ACM ICAIF)** | 2026 | `S8` | 檢驗 LLM 多代理人交易框架之結果重現性 | Multi-Agent LLM（GPT-4o, Qwen3:30B） | 2025.5–7 Google 股票（ACM ICAIF '26） | $T=1$ 下累積報酬標準差達 **9.0–9.4 個百分點**，未顯著勝過買入持有 | 直接驅動本專題導入 **`temp=0`、數值解耦與一致率 `CR > 95%` (`RQ3`)**。 |
+| **[12] FinForesight Authors** | 2026 | `S8` | 量化金融 LLM 之歷史記憶與檢索資訊洩漏 | LLM + RAG + **Point-in-Time (PIT)** | 中、美、港 1,119 任務、22 模型、27 組比較 | **25/27 組**歷史洩漏；PIT 後分數落差自 0.1203 降至 0.0285（縮減 **76%**） | 聚焦中長週期基本面；本系統內化其 **PIT 隔離 (`close_time <= t`)** 原則。 |
+| **[13] Almeida & Gonçalves** | 2023/2024 | Domain | 系統統整加密貨幣微觀結構與交易成本摩擦 | 計量微觀結構系統性綜述（**138 篇**） | 全球加密貨幣現貨與衍生品文獻庫 | 揭示高頻雜訊、買賣價差與手續費滑點對淨報酬之決定性侵蝕 | 支撐捨棄 `1m` 週期並於淨期望值 $E^{\text{net}}_t$ 統一納入 **0.04% Taker ＋ 滑點**。 |
+| **[14] Brooks (2012) & SEBI (2026)** | 2012 / 2026 | Domain | 裸 K 價格行為結構與散戶高頻衍生品虧損實證 | 價格行為理論（Brooks）＋ 官方大數據（SEBI） | 跨市場 K 線案例 ＋ 印度 FY26 **786 萬**帳戶 | 定義 S/R Flip/Pinbar/Sweep；SEBI 揭露 **87.7%** 虧損、連虧兩年續虧 **90–92%** | 主觀規則須客觀化（Layer 2.1）；監管實證直接催生 **`WAIT/NO_TRADE` (`RQ4`)**。 |
 
 ---
 
-## 3.1 Introduction（增修納入版：融入深度學習演進脈絡與 2026 轉折點）
+# 第三章、可直接納入期末專題之論文章節增修稿（Intro / Related Work / Proposed Scheme）
 
-### A. 研究動機與問題迫切性（Attention Getter）
-現代加密貨幣衍生品與日內短線市場具備 24/7 連續交易、高槓桿與高度非平穩性（Non-stationarity），交易者在海量微觀雜訊與極端流動性衝擊下極易陷入認知過載與情緒偏誤。印度證券交易委員會（SEBI, 2026）針對 FY26 共 786 萬名個人衍生品交易者的監管實證指出，高達 **87.7%** 的交易者出現淨虧損，且五年連續交易者中僅 **0.5%** 能每年穩定獲利；另一方面，加密市場亦於 2025 年 10 月發生兩日內 BTC 重挫逾 14%、全市場強制清算逾 **190 億美元**的極端流動性事件（Reuters, 2025）。上述事實共同揭示：**在高度不確定性的短線市場中，真正決定生存率的並非產出更多交易訊號，而是具備嚴格風險約束、可追溯證據與強制「不交易（Abstention）」機制的可靠決策系統。**
+## 3.1 Introduction（增修納入版：對齊 2020 A-Z SOP G–L / A–F）
 
-### B. 深度學習與金融 AI 技術演進背景（Background & AI Success Path Positioning）
-從 1986 年至 2027 年的深度學習技術版圖觀之，與本專題最直接相關的演進聚焦於兩大成功路徑：**架構演進主軸（`P1` Network Architecture）**由早期 MLP 與 CNN/ResNet 發展至 2026–2027 年的 **MoE（混合專家）與 Hybrid Architecture（混合架構）**，強調不同專長模組之解耦協作而非單一萬能黑箱；**序列建模主軸（`P2` Sequential Modeling）**則由 RNN/LSTM 推進至 Transformer（Vaswani et al., 2017），並因 $\mathcal{O}(N^2)$ 複雜度在高頻雜訊時序上的瓶頸，於 2024–2027 年演進至具選擇性記憶與線性複雜度 $\mathcal{O}(N)$ 的 **Selective SSM / Hybrid SSM（如 Mamba-2）**（Dao & Gu, 2024）。
+現代加密貨幣衍生品與日內短線市場具備 24/7 連續交易、高槓桿與高度非平穩性（Non-stationarity）。印度證券交易委員會（SEBI, 2026）針對 FY26 共 786 萬名個人衍生品交易者的監管報告指出，高達 **87.7%** 的交易者出現淨虧損，且五年連續交易者中僅 **0.5%** 每年獲利；同時，Reuters（2025 年 10 月）亦報導加密市場於兩日內急挫逾 14%、全市場槓桿強制平倉規模突破 **190 億美元**。上述實證揭示：**在高度不確定性的短線環境中，真正決定長期生存率的並非增加訊號頻率，而是具備嚴格風險約束、可追溯證據與強制「不交易（Abstention）」紀律的可靠決策系統。**
 
-這兩條技術主軸正匯流至金融交易 AI 的實證轉折點：量化輔助系統歷經第一代規則指標（滯後、無空間感）、第二代純表格 ML（如 XGBoost，缺空間座標與市場脈絡）與第三代純 LLM 多代理人（如 TradingAgents，具語意推理但受隨機性與數值幻覺影響）。2026 年兩項關鍵實證——Koviazin et al.（ACM ICAIF '26）揭露純 LLM 代理人在 `temperature=1` 下累積報酬標準差高達 **9.0–9.4 個百分點**，以及 FinForesight（2026）揭露 **25/27 組**歷史比較存在資訊洩漏——明確指出單純疊加 LLM 無法保證決策可靠度。
+從 1986 年至 2027 年深度學習與 AI **十大成功路線（`S1–S10`）**的 Top-Down 技術脈絡觀之，與本專題最直接相關的兩大核心演進主軸分別為：**架構演進主軸（`S1`/`P1` Network Architecture）**由 MLP、CNN/ResNet 發展至 2026–2027 年的 **Sparse MoE 與 Hybrid Architecture（混合架構）**，主張以解耦分工取代單一端到端黑箱；**序列建模主軸（`S2`/`P2` Sequential Modeling）**由 RNN/LSTM 推進至 Transformer（Vaswani et al., 2017），並因 $\mathcal{O}(N^2)$ 瓶頸演進至線性複雜度 $\mathcal{O}(N)$ 之 **Selective SSM / Mamba-2**（Dao & Gu, 2024）。配合 **代理人推理（`S6`）**、**不確定性與校準（`S8`）**及 **結構化表格學習（`S10`）**之匯流，以及 2026 年 ACM ICAIF '26（純 LLM 報酬標準差達 9.0–9.4 pp）與 FinForesight（25/27 組歷史洩漏，PIT 縮減 76% 落差）兩項重磅實證，本研究將 **Hybrid TPA-Agent** 精準定位於 **`S1 × S2 × Reliable Agentic AI`** 交集區，正面解決高雜訊短線交易下「空間幾何計算、校準勝率估計、受約束語意推理與程式化風控」解耦後之決策重現性與淨期望值驗證問題。
 
-### C. 核心問題陳述與本專題定位（Problem Statement & Innovation）
-基於上述脈絡，本研究將 **Hybrid TPA-Agent** 精準定位於 **`P1（Hybrid Architecture）` × `P2（Sequential Modeling）` × `Reliable Agentic AI`** 的交集區（明確區隔於底層最佳化 `P3`、大規模預訓練 `P4` 與影像生成 `P5`），正面解決以下系統工程問題：
+## 3.2 Related Work（增修納入版：50% AI 演進與前沿 ＋ 50% 金融領域實證）
 
-> **在高微觀雜訊與極端波動的 `BTC/USDT`、`ETH/USDT`（`5m`/`15m`）短線環境中，如何透過「確定性供需區演算法 ＋ 校準 XGBoost（並預留 Selective SSM 時序對照）＋ 受約束 LLM CoT ＋ 程式化風控引擎」之解耦混合架構，在嚴格時點控制（PIT）與真實交易成本下，穩定產出決策一致率 `> 95%`、數值幻覺 `0%`、延遲 `< 1.5 s` 且具備 `WAIT/NO_TRADE` 拒答紀律的可稽核交易決策？**
+* **AI 技術演進（50% AI Technology）**：(1) **結構化表格學習與校準（`S10`/`S8`）**：XGBoost（Chen & Guestrin, 2016；arXiv:2407.11786）具低延遲非線性擬合優勢，但缺乏空間結構感知，且須依 Lakshminarayanan et al.（2017）與 Guo et al.（2017）進行 Brier Score 與 ECE 機率校準；(2) **序列建模前沿（`S2`）**：自 Transformer（2017）$\mathcal{O}(N^2)$ 瓶頸推進至 Mamba-2（Dao & Gu, 2024）線性 $\mathcal{O}(N)$ 選擇性狀態空間降噪；(3) **可重現代理人推理（`S1`/`S6`/`S8`）**：Sparse MoE（Jiang et al., 2024）與 FSM 約束解碼（Willard & Louf, 2023）提供低延遲、100% 語法合規推論基礎，正面回應 TradingAgents（Xiao et al., 2024；Koviazin et al., 2026）重現性危機與 FinForesight（2026）時點防洩漏要求。
+* **金融領域知識（50% Domain Knowledge）**：Almeida & Gonçalves（2023/2024）統整 138 篇加密貨幣微觀結構研究，證實買賣價差與 0.04% Taker 手續費／滑點會迅速吞噬 1m 週期淨報酬；Brooks（2012）建立裸 K 價格行為理論（Pinbar、S/R Flip、Liquidity Sweep、ChoCh）但欠缺客觀程式規格；SEBI（2026）與 Reuters（2025-10）則從監管與極端清算兩端證明強制不交易閘道與壓力測試之必要性。
 
----
+## 3.3 Proposed Scheme（增修納入版：四層八模組 ＋ 2026 前沿插槽 ＋ HITL 前端架構）
 
-## 3.2 Related Work（增修納入版：50% AI 技術演進與前沿 ＋ 50% 金融領域實證）
-
-### 1. AI 技術脈絡：從樹模型、序列建模到可靠混合代理人（50% AI Technology）
-* **表格型機器學習與加密貨幣預測（`P1` 數值基底）**：Chen & Guestrin（2016）提出之 **XGBoost** 在結構化特徵上具備 $\mathcal{O}(T \times D)$ 低延遲優勢，後續研究（arXiv:2407.11786, 2024）證實其可擬合加密貨幣技術指標之非線性關係；但純表格模型將 K 線視為均勻時間切片，缺乏供需空間區塊座標與假突破情境判讀，且未經校準的分類機率不宜直接代入風險期望值公式。
-* **金融序列建模演進：從 Transformer 到 Selective SSM（`P2` 序列主軸）**：Transformer（Vaswani et al., 2017）雖突破 RNN/LSTM 之長程依賴瓶頸，但其 $\mathcal{O}(N^2)$ 自注意力機制在高頻非平穩 `5m`/`15m` K 線中易對微觀盤整雜訊過度分配權重。Dao & Gu（2024）提出之 **Mamba-2（Structured State Space Duality）** 兼具線性複雜度 $\mathcal{O}(N)$、輸入依賴選擇性記憶（保留關鍵轉折、遺忘雜訊）與 2–8× 加速特性，為本專題 Layer 2 進階深度時序對照組提供嚴謹的 2026 前沿技術選擇。
-* **MoE、約束解碼與金融 LLM 代理人可靠性危機（`P1` 前沿與評估基準）**：Wei et al.（2022）之 Chain-of-Thought 賦予 LLM 多步推理能力，而 Sparse MoE（Jiang et al., 2024）透過稀疏激活專家網路大幅壓低推論延遲，Willard & Louf（2023）則以有限狀態機（FSM）約束解碼實現 100% JSON Schema 語法合規。然而，現有純 LLM 金融多代理人架構（如 TradingAgents）未將數值運算與語意推理分離，導致 Koviazin et al.（2026）實測出現 **9.0–9.4 個百分點**的跨次報酬變異；同時 FinForesight（2026）證實未實施 **Point-in-Time（PIT）** 隔離會造成嚴重歷史洩漏，加入 PIT 過濾後評估落差可縮減 **76%**。
-
-### 2. 金融領域知識：微觀結構、價格行為學與風控紀律（50% Domain Knowledge）
-* **加密貨幣市場微觀結構與摩擦成本**：Almeida & Gonçalves（2023/2024）統整 138 篇研究指出，加密市場高頻雜訊、買賣價差與手續費滑點會迅速侵蝕未計成本之策略報酬，此點直接支撐本專題放棄 `1m` 週期並統一納入 `0.04%` Taker 手續費與滑點。
-* **價格行為學與客觀供需結構**：Brooks（2012）系統化定義了 Pinbar 被動吸收、支撐壓力互換（S/R Flip）、流動性掃蕩（Liquidity Sweep）與結構反轉（ChoCh），但既有開源幾何工具（KDE、Pivot Points）僅繪製靜態水平線，無法動態追蹤未回測吸收區間與機率校準。
-* **散戶行為實證與強制不交易必要性**：SEBI（2026）針對 786 萬名衍生品交易者揭露之 **87.7%** 虧損率與 **90–92%** 續虧率，證明缺乏硬性停損與拒答門檻是短線交易失靈的結構主因。
-
-### 3. 研究缺口總結（Research Gap）
-綜合前述 12 篇文獻，既有研究尚未在**嚴格 PIT 時點隔離**與**真實交易摩擦成本**下，系統性驗證「確定性空間幾何（Layer 2.1）× 校準機率模型／Mamba-2 時序對照（Layer 2.2）× MoE 與約束解碼語意複核（Layer 3）× 程式化強制不交易風控（Layer 4）」之解耦混合架構，能否同時將多輪決策一致率推升至 `> 95%`、根除數值幻覺並改善風險調整後淨績效。
-
----
-
-## 3.3 Proposed Scheme（增修納入版：四層八模組 ＋ 2026 前沿對接 ＋ HITL 前端架構）
-
-### 1. 四層八模組解耦混合架構與 2026 前沿升級插槽
-
-**Hybrid TPA-Agent** 遵循「**確定性數值先行、機率校準篩選、受約束語意複核、程式化風控鎖底**」四大原則，全管線不含網路等待控制在 **`< 1.5 秒`** 內完成，並保留對接 2026–2027 前沿技術的模組化插槽：
-
-```mermaid
-flowchart TB
-    subgraph L1["Layer 1: 輸入與時點守門 (Input & PIT Governance)"]
-        M11["(1.1) User Preference Block<br/>symbol, 5m/15m, R_tol≤5%, 手續費/滑點"]
-        M12["(1.2) Data Ingestion Engine<br/>PIT Guard: bar.close_time ≤ t + 心跳監控"]
-        M11 --> M12
-    end
-
-    subgraph L2["Layer 2: 核心分析運算層 (Spatial & Probabilistic Engines, < 20ms)"]
-        M21["(2.1) Deterministic S&D Zone Engine<br/>O(N) 雙指針極值 + Volume Profile HVN + S/R Flip"]
-        M22["(2.2) ML Win-Rate Engine<br/>校準後 XGBoost 條件勝率 W (Brier Score)"]
-        M22F["[2026 P2 前沿對照插槽]<br/>Selective SSM / Mamba-2 O(N) 高頻降噪編碼器"]
-        M21 --> M22
-        M21 -.->|"消融對照"| M22F
-    end
-
-    G1{"W ≥ W_min (0.55) ?"}
-
-    subgraph L3["Layer 3: 受約束語意推理層 (Constrained Agentic Reasoning, 800–1200ms)"]
-        M31["(3.1) Domain Knowledge Base<br/>Pinbar 吸收 / Liquidity Sweep / ChoCh / S/R Flip"]
-        M32["(3.2) Planner & Reasoning Agent<br/>Sparse MoE + temp=0.0 + FSM JSON 約束解碼 (唯讀數值)"]
-        M31 --> M32
-    end
-
-    subgraph L4["Layer 4: 程式化風控與人機覆核層 (Programmatic Risk & HITL, < 10ms)"]
-        M41["(4.1) Decision & Risk Engine<br/>ATR 動態 SL/TP • RR ≥ 2.0 • 含成本 E > 0 • 三級降級"]
-        M42["(4.2) HITL Output Interface<br/>首選: Next.js + Lightweight Charts (60fps)<br/>原型: Streamlit + Plotly"]
-        M41 --> M42
-    end
-
-    WAIT["強制輸出 WAIT / NO_TRADE<br/>(寫入反事實機會成本追蹤日誌)"]
-
-    M12 --> M21
-    M22 --> G1
-    G1 -- "No (短路淘汰)" --> WAIT
-    G1 -- "Yes" --> M32
-    M32 --> M41
-    M41 -- "風控未過 / 異常降級" --> WAIT
-```
-
-### 2. 核心演算法分工與風控數學約束
-* **Layer 1（PIT 隔離守門）**：強制檢核 `bar.close_time <= t`，排除任何未來 K 線與無時間戳資訊，徹底對接 FinForesight（2026）防洩漏標準。
-* **Layer 2（空間結構 ＋ 機率校準 ＋ `P2` Mamba-2 擴充插槽）**：Module 2.1 以確定性演算法標記未回測供需區（`UNMITIGATED`）與 `S/R Flip` 狀態；Module 2.2 採用經 Platt/Isotonic 校準之 XGBoost 輸出條件勝率 $W$，於 $W < W_{\min}$ 時即刻短路輸出 `WAIT/NO_TRADE`（`< 20 ms`）。同時於實驗中以 **Selective SSM（Mamba-2）** 作為 `P2` 進階時序特徵編碼器對照組，實證檢驗深度序列降噪是否能超越「確定性供需區 ＋ XGBoost」。
-* **Layer 3（`P1` MoE ＋ 約束解碼語意複核）**：Module 3.2 採用輕量 **Sparse MoE** 模型，強制鎖定 `temperature = 0.0` 並導入 **FSM JSON Schema 約束解碼（Constrained Decoding）**，僅針對唯讀 JSON 盤面特徵與 Module 3.1 價格行為規則庫執行結構證據審查，**嚴禁 LLM 計算或改寫任何價格、停損或倉位浮點數**。
-* **Layer 4（程式化風控與 HITL 前端介面）**：Module 4.1 以確定性 Python 引擎計算動態 ATR 停損、反方向供需區停利、風報比 $RR = \frac{P_{\text{tp}} - P_{\text{entry}}}{P_{\text{entry}} - P_{\text{sl}}} \ge 2.0$、含交易成本之數學期望值 $E = (W \times RR) - ((1 - W) \times 1.0) > 0$ 及部位規模 $\text{Pos} = \frac{\text{Equity} \times R_{\text{tol}}}{|P_{\text{entry}} - P_{\text{sl}}|}$；任一條件未過或遭遇心跳延遲／API 逾時，即依三級降級協定強制輸出 `WAIT/NO_TRADE` 並記錄反事實後續價格。
-
-### 3. Module 4.2 人工覆核前端架構選型（HITL Terminal）
-為滿足人機協同在 **1.5 秒延遲預算**內的即時判讀需求，Module 4.2 規劃雙軌前端部署策略：
-1. **首選正式版（Next.js + TypeScript + TradingView Lightweight Charts + Tailwind CSS）**：透過 Canvas 60fps 渲染 K 線與成交量，疊加「未回測供需區色塊」與「Entry / SL / TP 水平標線」，並以 WebSocket/SSE 同步串流即時報價、XGBoost 校準勝率與 LLM CoT 結構證據鏈，完整記錄交易員的核准／拒單稽核日誌。
-2. **快速原型版（Streamlit + `streamlit-lightweight-charts` / Plotly）**：與 Python 後端無縫整合，內建 $W_{\min}$、$RR_{\min}$、$k_{\text{ATR}}$ 敏感度參數滑桿與消融實驗對照儀表板，適用於 1–2 週課堂專題快速交付與現場互動展示。
+**Hybrid TPA-Agent** 建構四層八模組解耦混合管線（全管線不含網路等待 **`< 1.5 s`**）：
+1. **Layer 1（輸入與 PIT 守門，`< 50 ms`）**：驗證 `R_tol <= 5%`、強制 `bar.close_time <= t` 時點隔離與 API 心跳監控。
+2. **Layer 2（空間與校準機率引擎，`< 20 ms`）**：Module 2.1 以 $\mathcal{O}(N)$ 雙指針極值 ＋ $\mathcal{O}(N \log B)$ Volume Profile HVN 客觀化供需區與 `S/R Flip`；Module 2.2 以時序驗證集校準後之 XGBoost 輸出條件勝率 $W_t$（未過 $W_{\text{th}}$ 立即短路），並預留 **Selective SSM（Mamba-2）** 作為 `S2` 高頻降噪對照插槽。
+3. **Layer 3（受約束語意推理，`800–1200 ms`）**：Module 3.2 採用 **Sparse MoE ＋ `temp=0.0` ＋ FSM JSON 約束解碼**，僅針對唯讀 JSON 特徵與 Module 3.1 價格行為規則庫執行多空結構驗證，**零數值覆寫權**。
+4. **Layer 4（程式化風控與 HITL 覆核，`< 10 ms`）**：Module 4.1 執行多空動態 ATR 停損、反方向供需區停利、含 0.04% 費率與滑點之淨期望值 $E^{\text{net}}_t > 0$、三級異常降級與 `WAIT/NO_TRADE` 反事實追蹤；Module 4.2 採 **Next.js + TS + TradingView Lightweight Charts（首選 60fps）** 或 **Streamlit（快速原型）** 呈現完整證據鏈待交易員核准。
 
 ---
 
 # 第四章、DIC6 資訊圖表（Infographic — 老師規定）
 
-為滿足課程對資訊圖表兼具**視覺傳達力**與**學術文字精準度**之雙重標準，本報告同步交付三份資訊圖表資源：
+本報告同步交付三份資訊圖表資源（均已更新對齊 **十大成功路線 `S1–S10` ＋ Top-Down 基礎回溯**）：
 
-1. **主圖｜高解析 2x Retina 零錯字資訊圖表（PNG）**：[`docs/DIC6_Infographic.png`](./DIC6_Infographic.png) — 100% 繁體中文零錯字、零裁切，涵蓋 `P1–P5` 路徑圖、2026 前沿三大箭頭、四層八模組架構、`T1–T5` 總覽與前端選型，可直接插入簡報（PPT）與 Word/PDF 報告。
-2. **向量可編輯／列印原檔（HTML/SVG）**：[`docs/DIC6_Infographic.html`](./DIC6_Infographic.html) — 以瀏覽器開啟即可全螢幕展示或透過 `Ctrl + P` 一鍵匯出無失真 PDF，後續微調文字或數據皆極為方便。
-3. **視覺海報備選版（AI 繪製 JPG）**：[`docs/DIC6_Infographic_AI.jpg`](./DIC6_Infographic_AI.jpg) — 偏視覺插畫風格的海報備選方案（註：AI 生圖偶有極小字元筆畫誤差，正式繳交建議以第 1 項 `DIC6_Infographic.png` 為主）。
+1. **主圖｜高解析 2x Retina 零錯字資訊圖表（PNG）**：[`docs/DIC6_Infographic.png`](./DIC6_Infographic.png) — 100% 繁體中文零錯字、零裁切，可直接貼入簡報與論文報告。
+2. **向量可編輯／PDF 列印原檔（HTML/SVG）**：[`docs/DIC6_Infographic.html`](./DIC6_Infographic.html)。
+3. **AI 視覺海報備選版（JPG）**：[`docs/DIC6_Infographic_AI.jpg`](./DIC6_Infographic_AI.jpg)。
 
 <div align="center">
-  <img src="./DIC6_Infographic.png" alt="DIC6 Hybrid TPA-Agent 深度學習技術定位與 2026 前沿藍圖資訊圖表" width="100%" />
-  <p><em>圖 4-1：DIC6 資訊圖表 — 深度學習五大路徑定位（P1 × P2）、2026 前沿三大突破、四層八模組解耦架構與 Module 4.2 HITL 前端選型</em></p>
+  <img src="./DIC6_Infographic.png" alt="DIC6 Hybrid TPA-Agent 十大成功路線定位與 2026 前沿藍圖資訊圖表" width="100%" />
+  <p><em>圖 4-1：DIC6 資訊圖表 — AI 十大成功路線定位（S1 × S2 × S6/S8/S10）、2026 前沿三大突破、四層八模組解耦架構與 Module 4.2 HITL 前端選型</em></p>
 </div>
 
 ---
 
 # 第五章、AI 協作對話脈絡摘要（Deliverable 1：對話繳交附件）
 
-> 本節彙整本次 DIC6 人機協作討論之關鍵收斂歷程，建議同學繳交時附上「本頁摘要 ＋ 實際對話匯出／截圖」以完整符合「繳交 1：對話」規定。
-
-1. **Step 1｜專案環境對接與現況盤點**：將遠端 GitHub 專案庫（`IOT-DIC4.git`）同步至本地工作區，核對既有 [`DESIGN.md`](../DESIGN.md)、[`docs/introduction.md`](./introduction.md)、[`docs/related-work.md`](./related-work.md) 與 [`docs/references.md`](./references.md) 之四層八模組架構與已核實文獻基線。
-2. **Step 2｜AI 成功路徑定位（DIC6 任務 1）**：將 Hybrid TPA-Agent 映射至 1986–2027 深度學習五大路徑（`P1–P5`），確認核心圓內座標為 **`P1（Hybrid Architecture）` × `P2（Sequential Modeling）` × `Reliable Agentic AI`**，並明確闡述不屬 `P3`/`P4`/`P5` 之邊界理由與指向 2026 前沿的三條延伸箭頭。
-3. **Step 3｜潛在技術與真實文獻查核（DIC6 任務 2）**：針對 2026 前沿關鍵技術查核原始論文出處——**Mamba-2**（Dao & Gu, ICML 2024）、**Sparse MoE**（Jiang et al., Mixtral 2024）與 **FSM Constrained Decoding**（Willard & Louf, Outlines 2023），整合既有 7 篇核心金融與 AI 文獻構成 **12 篇核實 Article Summary Table**，並提出 Module 4.2 人工覆核前端兩階段選型方案（Next.js + Lightweight Charts vs. Streamlit）。
-4. **Step 4｜論文章節改寫與資訊圖表產製**：將 DIC6 成果直接轉化為可併入期末專題的 **Introduction / Related Work / Proposed Scheme** 增修稿，並產製老師規定之雙版本高解析資訊圖表（PNG 視覺海報 ＋ HTML/SVG 零錯字列印版）。
-
----
-
-# 第六章、參考文獻（Verified References）
-
-1. **Chen, T., & Guestrin, C.** (2016). XGBoost: A scalable tree boosting system. *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '16)*, pp. 785–794.
-2. **arXiv:2407.11786.** (2024). Cryptocurrency Price Forecasting Using XGBoost Regressor and Technical Indicators. *arXiv preprint*. DOI: `10.48550/arXiv.2407.11786`.
-3. **Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I.** (2017). Attention Is All You Need. *Advances in Neural Information Processing Systems (NeurIPS '17)*, 30.
-4. **Dao, T., & Gu, A.** (2024). Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality. *Proceedings of the 41st International Conference on Machine Learning (ICML '24)* / `arXiv:2405.21060`.
-5. **Jiang, A. Q., Sablayrolles, A., Roux, A., Mensch, A., et al.** (2024). Mixtral of Experts. *arXiv preprint* `arXiv:2401.04088`.
-6. **Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., & Zhou, D.** (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. *Advances in Neural Information Processing Systems (NeurIPS '22)*, 35.
-7. **Willard, B. T., & Louf, R.** (2023). Efficient Guided Generation for Large Language Models. *arXiv preprint* `arXiv:2307.09702`.
-8. **Koviazin, A., Mudarisov, T., Polyachenko, E., & State, R.** (2026). Reproducibility in the TradingAgents Framework. *Proceedings of the 2026 International Conference on Artificial Intelligence and Fintech (ICAIF '26)*, ACM, pp. 365–370. DOI: `10.1145/3800973.3801029`.
-9. **FinForesight Authors.** (2026). FinForesight: Assessing Information Leakage and LLM Financial Prediction Capabilities. *arXiv preprint*.
-10. **Almeida, J., & Gonçalves, T. C.** (2023/2024). Cryptocurrency market microstructure: a systematic literature review. *Annals of Operations Research*. DOI: `10.1007/s10479-023-05627-5`.
-11. **Brooks, A.** (2012). *Reading Price Charts Bar by Bar: The Technical Analysis of Price Action for the Serious Trader*. John Wiley & Sons.
-12. **Securities and Exchange Board of India (SEBI), Department of Economic and Policy Analysis (DEPA).** (2026, August). *Trading Behaviour of Individual Traders in the Equity Derivatives Segment (FY25–FY26)*. Official Regulatory Study, SEBI.
-13. **Reuters.** (2025, October). *Crypto markets face severe liquidation event amid volatile trading conditions*（兩日內逾 190 億美元槓桿強制平倉與 BTC 逾 14% 跌幅報導）.
+1. **Step 1｜專案環境對接與現況盤點**：同步 GitHub 專案庫（`IOT-DIC4.git`），核對 `DESIGN.md`、`docs/introduction.md`、`docs/related-work.md` 與 `docs/references.md`。
+2. **Step 2｜白板 Part 1 & Part 2 對齊（十大成功路線 ＋ 基礎回溯 ＋ 避坑檢核）**：依循老師白板與 Top-Down 指導方法，完整梳理 1986–2027 十大 AI 成功路線（34 種技術與年份），完成本專題核心技術之基礎知識回溯與主流／小眾避坑檢核，並鎖定圓內座標與指向 2026–2027 之三條前沿箭頭。
+3. **Step 3｜白板 Part 3 深化（Article Summary Table ＋ 深度討論 ＋ 不確定性與可靠性）**：完成 14 篇查核文獻總覽表、5,000 字深度學術討論（[`DIC6_Part2_Report.md`](./DIC6_Part2_Report.md)）與 IEEE 規格不確定性／校準／可靠性專章（[`DIC6_Part3_Uncertainty_and_Reliability.md`](./DIC6_Part3_Uncertainty_and_Reliability.md)）。
+4. **Step 4｜全套 PDF / Word / 資訊圖表產製與版本控管**：三部分皆完成視覺逐頁檢核之 A4 PDF、可編輯 `.docx` 與 2x 高解析零錯字資訊圖表並自動推送至 GitHub。
